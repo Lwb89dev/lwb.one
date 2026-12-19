@@ -1,14 +1,30 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ElencoPezzi from '../../components/ElencoPezzi.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Icon from '../../components/Icon.astro';
+import joinery from '../../assets/joinery.webp';
 import { getPezzi } from '../../lib/content';
 const pezzi = await getPezzi();
 ---
 <Base title="Store" description="Wooden objects from my workshop. Bitcoin payments via Lightning and on-chain.">
-  <div class="page-intro"><p class="eyebrow">Objects / From the workshop</p><h1>Store.</h1><p>Wooden things I make. Each listing includes the materials, dimensions, and instructions for looking after it.</p></div>
-  <div class="store-details"><span>Bitcoin · Lightning & on-chain</span><a href="/buying-guide/">Payments & shipping →</a></div>
+  <PageIntro title="Store" image={joinery}>
+    Wooden objects from my workshop. Each listing includes the materials, dimensions and care instructions.
+  </PageIntro>
+  <div class="store-details">
+    <span>Bitcoin · Lightning & on-chain</span>
+    <a class="text-link" href="/buying-guide/">Payments & shipping <Icon name="arrow" size={18}/></a>
+  </div>
   <ElencoPezzi pezzi={pezzi} />
 </Base>
 <style>
-  .store-details { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-bottom: 1.5rem; margin-bottom: 2rem; border-bottom: 2px solid var(--inchiostro); font: .7rem var(--mono); }.store-details a { color: var(--inchiostro); }
+  .store-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding-bottom: 1.2rem;
+    font-size: .95rem;
+  }
 </style>

@@ -3,55 +3,78 @@ import { searchOrbit, type OrbitEntry } from "../lib/orbit";
 export function initOrbit() {
   const orbit = document.querySelector<HTMLElement>("#site-orbit");
   if (!orbit) return;
-  const input = orbit.querySelector<HTMLInputElement>("#orbit-search");
-  const results = orbit.querySelector<HTMLElement>("[data-orbit-results]");
-  const count = orbit.querySelector<HTMLElement>("[data-orbit-result-count]");
-  const list = orbit.querySelector<HTMLUListElement>(
-    "[data-orbit-result-list]",
-  );
-  let entries: OrbitEntry[] = [];
-  try {
-    entries = JSON.parse(orbit.dataset.orbitRecords ?? "[]");
-  } catch {
-    /* Navigation still works. */
-  }
+  const menu = orbit.querySelector<HTMLButtonElement>(".menu")!;
+  const search = orbit.querySelector<HTMLButtonElement>("[data-search]")!;
+  const dialog = orbit.querySelector("dialog")!;
+  const input = dialog.querySelector("input")!;
+  const results = dialog.querySelector<HTMLElement>("[data-orbit-results]")!;
+  const count = dialog.querySelector<HTMLElement>("[data-orbit-result-count]")!;
+  const list = dialog.querySelector("ul")!;
+  const entries: OrbitEntry[] = JSON.parse(dialog.dataset.orbitRecords ?? "[]");
+
+  const setMenu = (open: boolean) => {
+    menu.setAttribute("aria-expanded", String(open));
+    orbit.toggleAttribute("data-open", open);
+  };
+  const mobile = window.matchMedia("(max-width: 50rem)");
+  mobile.addEventListener("change", () => setMenu(false));
+  menu.hidden = search.hidden = false;
+  orbit.dataset.enhanced = "";
+  menu.addEventListener("click", () => {
+    const open = !orbit.hasAttribute("data-open");
+    setMenu(open);
+    if (open)
+      orbit.querySelector<HTMLElement>("nav a")?.focus({ preventScroll: true });
+  });
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Element && !menu.contains(event.target))
+      setMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && orbit.hasAttribute("data-open")) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  orbit.addEventListener("focusout", (event) => {
+    if (
+      event.relatedTarget instanceof Node &&
+      !orbit.contains(event.relatedTarget)
+    )
+      setMenu(false);
+  });
+  search.addEventListener("click", () => dialog.showModal());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
 
   let idleTimer: number | undefined;
-  let lastScroll = window.scrollY;
   const reveal = () => {
     orbit.dataset.scrolling = "false";
-  };
-  const needsFocus = () => {
-    const active = document.activeElement;
-    return (
-      active instanceof HTMLElement &&
-      orbit.contains(active) &&
-      (active === input || active.matches(":focus-visible"))
-    );
+    orbit.toggleAttribute("data-scrolled", window.scrollY > 10);
   };
   window.addEventListener(
     "scroll",
     () => {
-      if (window.scrollY === lastScroll) return;
-      lastScroll = window.scrollY;
+      orbit.dataset.scrolling = String(
+        window.scrollY > 10 &&
+          !dialog.open &&
+          !orbit.matches("[data-open], :has(:focus-visible)"),
+      );
       window.clearTimeout(idleTimer);
-      orbit.dataset.scrolling = needsFocus() ? "false" : "true";
       idleTimer = window.setTimeout(reveal, 300);
     },
     { passive: true },
   );
   orbit.addEventListener("focusin", reveal);
   window.addEventListener("pageshow", reveal);
+  reveal();
 
-  input?.addEventListener("input", () => {
-    if (!results || !list || !count) return;
+  input.addEventListener("input", () => {
     const query = input.value.trim();
     results.hidden = !query;
     list.replaceChildren();
-    if (!query) {
-      count.textContent = "";
-      return;
-    }
+    if (!query) return;
     const found = searchOrbit(entries, query);
     count.textContent = found.length
       ? `${found.length} ${found.length === 1 ? "result" : "results"}`
@@ -69,10 +92,4 @@ export function initOrbit() {
       list.append(item);
     }
   });
-  orbit
-    .querySelectorAll<HTMLElement>("[data-orbit-enhanced]")
-    .forEach((element) => {
-      element.hidden = false;
-    });
-  reveal();
 }

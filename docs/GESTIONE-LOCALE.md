@@ -110,15 +110,17 @@ Quando il servizio è collegato a GitHub e configurato per pubblicare a ogni pus
 
 Il pannello copre articoli, filosofia, prodotti, foto e pagamenti. Per il layout e i testi della homepage usa VS Code, oppure chiedi una modifica:
 
-| Cosa vuoi cambiare             | File                           |
-| ------------------------------ | ------------------------------ |
-| Homepage e presentazione       | `src/pages/index.astro`        |
-| Layout e footer                | `src/layouts/Base.astro`       |
-| Menu Orbit e destinazioni      | `src/components/Orbit.astro`   |
-| Stile del menu Orbit           | `src/styles/orbit.css`         |
-| Colori e stile generale        | `src/styles/global.css`        |
-| Nome del sito e profilo GitHub | `src/site.config.ts`           |
-| Pagina spedizioni e condizioni | `src/pages/buying-guide.astro` |
-| Pagamenti                      | Pannello → Pagamenti Bitcoin   |
+| Cosa vuoi cambiare             | File                               |
+| ------------------------------ | ---------------------------------- |
+| Sezioni della homepage         | `src/pages/index.astro`            |
+| Apertura e galleria            | `src/components/Showcase.astro`    |
+| Immagini del sito              | [Guida alle immagini](IMMAGINI.md) |
+| Layout e footer                | `src/layouts/Base.astro`           |
+| Menu in alto e destinazioni    | `src/components/Orbit.astro`       |
+| Stile del menu                 | `src/styles/orbit.css`             |
+| Colori e stile generale        | `src/styles/global.css`            |
+| Nome del sito e profilo GitHub | `src/site.config.ts`               |
+| Pagina spedizioni e condizioni | `src/pages/buying-guide.astro`     |
+| Pagamenti                      | Pannello → Pagamenti Bitcoin       |
 
 Non inserire chiavi private, seed o password nei file del sito. Le sole impostazioni BTCPay richieste qui sono URL pubblico e ID dell’app.

@@ -46,7 +46,7 @@ const { post } = Astro.props;
 
   li {
     display: grid;
-    grid-template-columns: 12rem 1fr;
+    grid-template-columns: 14rem minmax(0, 1fr);
     gap: 0.5rem 1.5rem;
     padding-block: 1.8rem;
     border-bottom: 1px solid var(--linea);
@@ -61,7 +61,7 @@ const { post } = Astro.props;
 
   h3 {
     margin: 0 0 0.3rem;
-    font-size: 1.6rem;
+    font-size: clamp(1.7rem, 2.45vw, 2.25rem);
   }
 
   h3 a {
@@ -75,7 +75,7 @@ const { post } = Astro.props;
 
   p {
     margin: 0;
-    font-size: .88rem;
+    font-size: 1rem;
     color: var(--tenue);
   }
 

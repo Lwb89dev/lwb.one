@@ -16,7 +16,9 @@ npm run preview  # preview the production build
 
 ## Orbit navigation
 
-Orbit replaces the old sidebar with six permanent navigation tiles. It stays fixed on the left on desktop and becomes a fixed, compact navigation grid at the bottom on smaller screens. While the page scrolls, Orbit slides out of view and returns after 300 ms without scrolling. Keyboard focus and an active search keep it accessible. Search runs locally over the published content; no navigation preference is stored.
+The header stays at the top, hides while scrolling and returns after 300 ms of inactivity. On small screens the menu collapses, keeping the store and search within reach. Search runs locally. With JavaScript disabled the navigation links stay visible.
+
+The homepage gallery is in `src/components/Showcase.astro`. See [the image guide](docs/IMMAGINI.md) for the artwork and instructions for replacing it.
 
 ## Local content dashboard
 

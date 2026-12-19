@@ -1,5 +1,9 @@
 ---
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
 import '@fontsource/jetbrains-mono/400.css';
+import Brand from '../components/Brand.astro';
+import Icon from '../components/Icon.astro';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
 import '../styles/orbit.css';
@@ -17,7 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#29392f" />
+    <meta name="theme-color" content="#191510" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -32,18 +36,37 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <a class="salta" href="#content">Skip to content</a>
     <Orbit />
-    <main id="content" class="contenitore"><slot /></main>
-    <footer class="site-footer contenitore">
-      <div class="footer-top"><a class="footer-brand" href="/">lwb.one</a><p>Woodworking, Linux & notes by LWB.</p><a href="#content">Back to top ↑</a></div>
-      <div class="footer-bottom"><span>© {new Date().getFullYear()} LWB</span><span>No ads or tracking.</span><a href="/buying-guide/">Payments & shipping</a><a href="/rss.xml">RSS feed</a></div>
+    <main id="content" class:list={{ contenitore: Astro.url.pathname !== '/' }}><slot /></main>
+    <footer>
+      <div class="contenitore">
+        <Brand />
+        <span>© {new Date().getFullYear()} LWB</span>
+        <a href="/buying-guide/">Payments & shipping</a>
+        <a href="/rss.xml">RSS feed</a>
+        <a href="#content" aria-label="Back to top"><Icon name="up" /></a>
+      </div>
     </footer>
   </body>
 </html>
 <style>
-  .site-footer { grid-column: 2; border-top: 1px solid var(--linea); }
-  .footer-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 1.7rem; }
-  .footer-brand { font-family: var(--mono); font-size: 1.3rem; letter-spacing: -.06em; color: var(--inchiostro); text-decoration: none; }
-  .footer-top p { font-size: .73rem; color: var(--tenue); }.footer-top > a:last-child { color: var(--inchiostro); font-family: var(--mono); font-size: .65rem; }
-  .footer-bottom { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--linea); color: var(--tenue); font-family: var(--mono); font-size: .6rem; }.footer-bottom a { color: var(--inchiostro); }.footer-bottom a:nth-last-child(2) { margin-left: auto; }
-  @media(max-width: 45rem) { .footer-top { flex-wrap: wrap; }.footer-top p { order: 3; width: 100%; margin: 0; }.footer-bottom { font-size: .58rem; gap: .75rem 1rem; }.footer-bottom a:nth-last-child(2) { margin-left: 0; }.footer-bottom span:nth-child(2) { margin-left: auto; } }
+  footer { background: var(--dark); color: var(--carta); }
+  footer div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    padding-block: 2.3rem;
+    font-size: .875rem;
+  }
+  footer span { color: #cebfac; margin-right: auto; }
+  footer a { color: inherit; text-decoration: none; }
+  footer a:hover { color: var(--lampo); }
+  footer a:last-child { display: flex; padding: .6rem; border: 1px solid #fff5; border-radius: 50%; }
+  @media (max-width: 46rem) {
+    footer div { gap: 1.5rem 1rem; font-size: .8rem; }
+    footer a:last-child { order: -1; margin-left: auto; }
+    footer div :global(.brand) { order: -2; }
+    footer span { order: 1; width: 100%; }
+    footer a[href="/buying-guide/"] { flex-basis: calc(100% - 6rem); }
+  }
 </style>

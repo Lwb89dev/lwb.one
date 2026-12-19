@@ -1,0 +1,188 @@
+---
+import Icon from './Icon.astro';
+import plane from '../assets/plane.webp';
+import bench from '../assets/bench.webp';
+import joinery from '../assets/joinery.webp';
+
+const scenes = [
+  { image: plane, label: 'Smoothing plane', alt: 'A steel hand plane resting in curls of oak.' },
+  { image: bench, label: 'The workbench', alt: 'Morning light falling across a bench and a wall of chisels.' },
+  { image: joinery, label: 'Fine joinery', alt: 'Close view of the joined corner of a wooden box.' },
+];
+---
+<section class="hero" aria-labelledby="headline">
+  <div class="scenes">
+    {scenes.map(({ image, label, alt }, i) => (
+      <img src={image.src} width={image.width} height={image.height} alt={alt} data-label={label}
+        fetchpriority={i === 0 ? 'high' : 'low'} aria-hidden={i !== 0 ? 'true' : 'false'} />
+    ))}
+  </div>
+  <div class="contenitore intro">
+    <p class="kicker">Welcome to my workshop</p>
+    <h1 id="headline">Wood <em>&amp;</em> Code</h1>
+    <p class="lead">I’m LWB. I make things out of wood, write software on Linux, and keep notes on both.</p>
+    <div class="links">
+      <a href="/blog/">Read the blog <Icon name="arrow" size={19} /></a>
+      <a href="/philosophy/">My philosophy</a>
+    </div>
+  </div>
+  <div class="gallery contenitore" role="group" aria-label="Workshop photographs" hidden>
+    <div class="controls">
+      <button aria-label="Previous photograph"><Icon name="arrow" /></button>
+      <button aria-label="Next photograph"><Icon name="arrow" /></button>
+      <span data-number>01</span><div class="track"><div style={`width: ${100 / scenes.length}%`}></div></div>{String(scenes.length).padStart(2, '0')}
+    </div>
+    <span class="caption" aria-live="polite">{scenes[0].label}</span>
+  </div>
+</section>
+<script>
+  const photos = document.querySelectorAll<HTMLImageElement>('.scenes img');
+  const gallery = document.querySelector<HTMLElement>('.gallery')!;
+  const caption = gallery.querySelector('.caption')!;
+  const number = gallery.querySelector('[data-number]')!;
+  const marker = gallery.querySelector<HTMLElement>('.track div')!;
+  let current = 0;
+  gallery.hidden = false;
+  gallery.querySelectorAll('button').forEach((button, index) => {
+    button.addEventListener('click', () => {
+      photos[current].setAttribute('aria-hidden', 'true');
+      current = (current + (index ? 1 : -1) + photos.length) % photos.length;
+      photos[current].setAttribute('aria-hidden', 'false');
+      caption.textContent = photos[current].dataset.label ?? '';
+      number.textContent = String(current + 1).padStart(2, '0');
+      marker.style.transform = `translateX(${current * 100}%)`;
+    });
+  });
+</script>
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    background: #100d09;
+    color: var(--carta);
+    min-height: clamp(37rem, 46vw, 52rem);
+    padding-block: calc(var(--nav-height) + 2.5rem) 8rem;
+  }
+  .scenes, .scenes img, .scenes::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .scenes { z-index: -1; }
+  .scenes img {
+    object-fit: cover;
+    object-position: 70% center;
+    transition: opacity .65s;
+  }
+  .scenes img[aria-hidden="true"] { opacity: 0; }
+  .scenes::after {
+    content: "";
+    background: linear-gradient(90deg, #0c09069c, #0c090657 38%, transparent 68%),
+      linear-gradient(180deg, #0c090691, transparent 26%, transparent 62%, #0c0906d9);
+  }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    color: var(--lampo);
+    font: 400 .73rem var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    margin: 0 0 1.3rem;
+  }
+  .kicker::before { content: ""; height: 1px; width: 3rem; background: currentColor; }
+  h1 {
+    font-size: clamp(3.55rem, 7.15vw, 7.1rem);
+    line-height: 1.05;
+    margin: 0 0 1.3rem;
+    font-weight: 380;
+    letter-spacing: -.012em;
+  }
+  em { font-weight: 300; color: var(--lampo); }
+  .lead {
+    margin: 0;
+    max-width: 27rem;
+    font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+    line-height: 1.6;
+    color: #e6e1d9;
+    text-wrap: pretty;
+  }
+  .links { display: flex; align-items: center; gap: 2rem; margin-top: 2.1rem; }
+  .links a { color: inherit; font-size: .96rem; text-underline-offset: .42rem; }
+  .links a:first-child {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    padding: .88rem 1.5rem;
+    border-radius: 3px;
+    background: var(--lampo);
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background .2s;
+  }
+  .links a:hover { color: var(--lampo); }
+  .links a:first-child:hover { background: var(--carta); color: var(--dark); }
+  .hero :focus-visible { outline-color: var(--lampo); }
+  .gallery:not([hidden]), .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+  }
+  .gallery {
+    position: absolute;
+    inset: auto 0 clamp(2rem, 3vw, 3.2rem);
+    font: .75rem var(--mono);
+    color: #eee7dc;
+  }
+  button {
+    background: transparent;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--carta);
+    border: 1px solid #fff8;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  button:first-child { transform: rotate(180deg); }
+  button:hover { color: var(--dark); background: var(--carta); }
+  .controls span { margin-left: .95rem; }
+  .track { width: 6rem; height: 2px; background: #fff4; }
+  .track div { background: var(--lampo); height: 100%; transition: transform .45s; }
+  .caption { font: italic 350 1.125rem var(--serif); text-shadow: 0 1px 5px #000; }
+  @media (max-width: 66rem) {
+    .hero { min-height: 35rem; }
+    .scenes img { object-position: 52% center; }
+    .lead { max-width: 22rem; }
+    .scenes::after { background: linear-gradient(90deg, #100c09e0, #100c0970 48%, transparent 80%), linear-gradient(#100c0999, transparent 32%, transparent 65%, #100c09cc); }
+  }
+  @media (max-width: 46rem) {
+    .hero { padding-block: 7.5rem 20rem; min-height: 40rem; align-items: start; }
+    .scenes { top: auto; height: 53%; }
+    .scenes img { object-position: 94% center; }
+    .scenes::after { background: linear-gradient(#100d09, #100d0970 20%, transparent 43%, transparent 60%, #100d09f5); }
+    .kicker { font-size: .64rem; letter-spacing: .12em; gap: .7rem; margin-bottom: 1rem; }
+    .kicker::before { width: 2rem; }
+    h1 { font-size: clamp(2.65rem, 13.35vw, 4.5rem); margin-bottom: .95rem; }
+    .lead { font-size: 1rem; max-width: 25rem; }
+    .links { margin-top: 1.5rem; gap: 1.4rem; }
+    .links a { font-size: .885rem; }
+    .links a:first-child { gap: .8rem; padding: .75rem 1.05rem; }
+    .gallery { bottom: 1.25rem; }
+    .controls { gap: .5rem; }
+    .controls span { margin-left: .25rem; }
+    .track { width: 3rem; }
+    .caption { font-size: .96rem; }
+  }
+  @media (max-width: 23rem) {
+    .caption { display: none; }
+    .links { gap: 1rem; }
+  }
+</style>

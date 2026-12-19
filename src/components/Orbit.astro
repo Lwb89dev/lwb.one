@@ -1,30 +1,50 @@
 ---
-import OrbitIcon from './OrbitIcon.astro';
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
 import { getPost, getPezzi } from '../lib/content';
 import { buildOrbit } from '../lib/orbit';
 import { CATEGORIE } from '../site.config';
+
 const [posts, pieces] = await Promise.all([getPost(), getPezzi()]);
-const orbit = buildOrbit({ pathname: Astro.url.pathname, posts, pieces, categories: CATEGORIE });
+const pathname = Astro.url.pathname;
+const { entries } = buildOrbit({ pathname, posts, pieces, categories: CATEGORIE });
 const destinations = [
-  { href: '/', icon: 'home', title: 'Home', text: 'Back to the workbench' },
-  { href: '/blog/', icon: 'blog', title: 'Blog', text: 'Notes and articles' },
-  { href: '/philosophy/', icon: 'philosophy', title: 'Philosophy', text: 'In my own words' },
-  { href: '/store/', icon: 'store', title: 'Store', text: 'Pieces from the workshop' },
-  { href: '/#github', icon: 'github', title: 'GitHub', text: 'Open-source projects' },
-  { href: '/buying-guide/', icon: 'guide', title: 'Buying & shipping', text: 'Bitcoin and delivery' },
-] as const;
-const current = (href: string) => href === '/' ? Astro.url.pathname === '/' : !href.includes('#') && Astro.url.pathname.startsWith(href);
+  { href: '/', title: 'Home', active: pathname === '/' },
+  { href: '/blog/', title: 'Blog', active: /^\/(blog|topics)\//.test(pathname) },
+  { href: '/philosophy/', title: 'Philosophy', active: pathname === '/philosophy/' },
+  { href: '/#github', title: 'GitHub', active: false },
+];
 ---
-<aside class="site-orbit" id="site-orbit" aria-label="Orbit navigation" data-orbit-records={JSON.stringify(orbit.entries)}>
-  <div class="orbit-panel" id="orbit-panel">
-    <header class="orbit-top"><a class="orbit-brand" href="/" aria-label="lwb.one home"><img src="/favicon.svg" alt="" width="36" height="36" /><span>lwb.one</span></a><p class="orbit-caption">Woodworking / Linux</p><h2>Orbit</h2></header>
-    <nav class="orbit-destinations" aria-label="Main navigation">
-      {destinations.map(({href, icon, title, text}) => <a class="orbit-destination" href={href} aria-current={current(href) ? 'page' : undefined}><OrbitIcon name={icon} size={24} /><strong>{title}</strong><span>{text}</span></a>)}
+<header id="site-orbit" class:list={['site-orbit', { 'over-photo': pathname === '/' }]}>
+  <div class="orbit-bar contenitore">
+    <Brand />
+    <nav id="navigation" aria-label="Main navigation">
+      {destinations.map(({href, title, active}) =>
+        <a href={href} aria-current={active ? 'page' : undefined}>{title}</a>
+      )}
     </nav>
-    <div class="orbit-search-area" data-orbit-enhanced hidden><label class="orbit-search"><OrbitIcon name="search" size={18}/><span class="sr-only">Search the notebook and store</span><input id="orbit-search" type="search" placeholder="Find a note or a piece…" maxlength="100" autocomplete="off" /></label><div class="orbit-results" data-orbit-results hidden><p data-orbit-result-count role="status" aria-live="polite"></p><ul data-orbit-result-list></ul></div></div>
-    <footer class="orbit-foot"><a href="/rss.xml">Follow the notebook / RSS</a><span>Woodworking, Linux & other notes.</span></footer>
+    <div class="orbit-actions">
+      <button type="button" aria-label="Search" aria-haspopup="dialog" data-search hidden><Icon name="search" size={22} /></button>
+      <a class="store-link" href="/store/" aria-current={pathname.startsWith('/store/') ? 'page' : undefined}>
+        <Icon name="store" size={18} /> Store
+      </a>
+      <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation" hidden>
+        <Icon name="menu" size={24} /><Icon name="close" size={24} />
+      </button>
+    </div>
   </div>
-</aside>
+  <dialog aria-label="Search the site" data-orbit-records={JSON.stringify(entries)}>
+    <div class="search-bar">
+      <Icon name="search" />
+      <input id="orbit-search" type="search" aria-label="Search notes and pieces" placeholder="Find a note or a piece…" maxlength="100" autocomplete="off" autofocus />
+      <form method="dialog"><button aria-label="Close search"><Icon name="close" /></button></form>
+    </div>
+    <div data-orbit-results hidden>
+      <p data-orbit-result-count role="status"></p>
+      <ul data-orbit-result-list></ul>
+    </div>
+  </dialog>
+</header>
 <script>
   import { initOrbit } from '../scripts/orbit';
   initOrbit();

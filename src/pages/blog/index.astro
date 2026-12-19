@@ -1,15 +1,34 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ElencoPost from '../../components/ElencoPost.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import bench from '../../assets/bench.webp';
 import { CATEGORIE } from '../../site.config';
 import { getPost } from '../../lib/content';
 const post = await getPost();
 ---
 <Base title="Blog" description="Articles on woodworking, Linux and open-source projects.">
-  <div class="page-intro"><p class="eyebrow">Writing / All entries</p><h1>Blog.</h1><p>Woodworking, Linux, and things I want to write down.</p></div>
-  <nav class="topic-nav" aria-label="Filter by topic"><a class="etichetta active" href="/blog/" aria-current="page">All notes</a>{Object.entries(CATEGORIE).map(([slug, name]) => <a class="etichetta" href={`/topics/${slug}/`}>{name}</a>)}<a class="rss" href="/rss.xml">RSS feed ↗</a></nav>
+  <PageIntro title="Blog" image={bench}>
+    Notes from my workbench and my terminal, with the occasional detour.
+  </PageIntro>
+  <nav aria-label="Filter by topic">
+    <a href="/blog/" aria-current="page">All notes</a>
+    {Object.entries(CATEGORIE).map(([slug, name]) => <a href={`/topics/${slug}/`}>{name}</a>)}
+    <a class="rss" href="/rss.xml">RSS feed ↗</a>
+  </nav>
   <ElencoPost post={post} />
 </Base>
 <style>
-  .topic-nav { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; padding-bottom: 1.5rem; border-bottom: 2px solid var(--inchiostro); }.topic-nav .etichetta { padding: .4rem .8rem; }.active { background: var(--inchiostro); border-color: var(--inchiostro); color: var(--carta); }.rss { font: .7rem var(--mono); margin-left: auto; }@media(max-width: 40rem) { .rss { width: 100%; margin-top: .7rem; } }
+  nav {
+    display: flex;
+    gap: .75rem 1.7rem;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 1px solid var(--linea);
+    padding-block: .9rem;
+  }
+  a { color: var(--tenue); text-decoration: none; font-size: .95rem; }
+  a:is([aria-current], :hover) { color: var(--ciliegio); text-decoration: underline; text-underline-offset: .45rem; }
+  .rss { margin-left: auto; color: var(--ciliegio); }
+  @media(max-width: 40rem) { nav { gap: .7rem 1rem; } .rss { margin-left: 0; } }
 </style>

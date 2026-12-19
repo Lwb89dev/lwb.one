@@ -3,7 +3,7 @@ import shop from './data/shop.json';
 
 export const SITE = {
   name: 'lwb.one',
-  title: 'lwb.one — LWB’s personal website',
+  title: 'lwb.one — Wood & Code',
   description:
     'Woodworking, Linux, open-source projects and a personal blog by LWB.',
 };

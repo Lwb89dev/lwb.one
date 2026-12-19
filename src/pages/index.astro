@@ -1,39 +1,90 @@
 ---
 import Base from '../layouts/Base.astro';
-import HandPlane from '../components/HandPlane.astro';
+import Showcase from '../components/Showcase.astro';
 import GitHub from '../components/GitHub.astro';
+import Icon from '../components/Icon.astro';
 import ElencoPezzi from '../components/ElencoPezzi.astro';
 import { getPost, getPezzi, formattaData } from '../lib/content';
 import { CATEGORIE } from '../site.config';
-const post = (await getPost()).slice(0, 3);
-const pezzi = (await getPezzi()).slice(0, 3);
+import bench from '../assets/bench.webp';
+import joinery from '../assets/joinery.webp';
+
+const [posts, pieces] = await Promise.all([getPost(), getPezzi()]);
+const latest = posts[0];
 ---
 <Base>
-  <section class="workshop-opening" aria-labelledby="workshop-title">
-    <div class="opening-meta"><span>LWB / Woodworking & Linux</span><a href="/blog/">Open the notebook →</a></div>
-    <h1 id="workshop-title">The workbench.</h1>
-    <p>Woodworking projects, Linux notes, and the occasional detour.</p>
-    <HandPlane />
-  </section>
-
-  <div class="notebook-layout">
-    <section class="journal" aria-labelledby="writing-title">
-      <div class="section-label"><h2 id="writing-title">From the notebook</h2><a href="/blog/">All entries →</a></div>
-      {post.length ? <ul class="writing-list">{post.map(({id,data}) => <li><div class="entry-meta"><time datetime={data.pubblicato.toISOString().slice(0,10)}>{formattaData(data.pubblicato)}</time><a href={`/topics/${data.categoria}/`}>{CATEGORIE[data.categoria]}</a>{data.bozza && <span class="draft">Draft</span>}</div><h3><a href={`/blog/${id}/`}>{data.titolo}</a></h3><p>{data.descrizione}</p><a class="read-entry" href={`/blog/${id}/`}>Read entry →</a></li>)}</ul> : <p class="no-posts">No articles published yet.</p>}
-    </section>
-
+  <Showcase />
+  <div class="contenitore">
+    <div class="features">
+      <section aria-labelledby="writing-title">
+        <div class="section-title">
+          <h2 id="writing-title">From the blog</h2>
+          <a class="text-link" href="/blog/">All posts <Icon name="arrow" size={18}/></a>
+        </div>
+        {latest ? (
+          <a class="feature" href={`/blog/${latest.id}/`}>
+            <div class="cover"><img src={bench.src} alt="" width={bench.width} height={bench.height} /></div>
+            <p class="eyebrow">{CATEGORIE[latest.data.categoria]} · <time datetime={latest.data.pubblicato.toISOString().slice(0,10)}>{formattaData(latest.data.pubblicato)}</time>{latest.data.bozza && ' · Draft'}</p>
+            <h3>{latest.data.titolo}</h3>
+            <p>{latest.data.descrizione}</p>
+          </a>
+        ) : <p>No posts yet.</p>}
+      </section>
+      <section aria-labelledby="shop-title">
+        <div class="section-title">
+          <h2 id="shop-title">The store</h2>
+          <a class="text-link" href="/store/">Visit store <Icon name="arrow" size={18} /></a>
+        </div>
+        <a class="feature" href="/store/">
+          <div class="cover"><img src={joinery.src} alt="" width={joinery.width} height={joinery.height} /></div>
+          <p class="eyebrow">From the workshop</p>
+          <h3>Handmade pieces</h3>
+          <p>{pieces.length ? 'Browse my work, the woods I use and how to care for each piece.' : 'The shelves are empty for now. I’ll list new pieces here as I finish them.'}</p>
+        </a>
+      </section>
+    </div>
+    {pieces.length > 0 && <section class="pieces"><h2>In the workshop</h2><ElencoPezzi pezzi={pieces.slice(0, 3)} /></section>}
+    <GitHub />
   </div>
-
-  {pezzi.length > 0 && <section class="shop-pieces" aria-labelledby="pieces-title"><div class="section-label"><h2 id="pieces-title">In the shop</h2><a href="/store/">All pieces →</a></div><ElencoPezzi pezzi={pezzi} /></section>}
-  <GitHub />
 </Base>
 <style>
-  .opening-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .7rem; font: .65rem var(--mono); color: var(--tenue); padding-bottom: 1.6rem; }.opening-meta a { color: var(--tenue); }
-  .workshop-opening h1 { margin-bottom: .3em; }.workshop-opening > p { font-family: var(--serif); font-size: 1.1rem; color: var(--tenue); margin: 0; }
-  .notebook-layout { padding-block: 3rem 3.5rem; }
-  .section-label { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem; border-bottom: 1px solid var(--linea); padding-bottom: .9rem; }.section-label h2 { font-size: 1.5rem; margin: 0; }.section-label a { font: .65rem var(--mono); color: var(--ciliegio); }
-  .writing-list { list-style: none; margin: 0; padding: 0; }.writing-list li { padding: 1.5rem 0; border-bottom: 1px solid var(--linea); }.entry-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; font: .61rem var(--mono); color: var(--tenue); }.entry-meta a { color: var(--tenue); }.draft { background: var(--carta-2); padding: .15rem .4rem; }
-  .writing-list h3 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.15; font-weight: 400; letter-spacing: -.025em; margin: .9rem 0 .7rem; }.writing-list h3 a { color: var(--inchiostro); text-decoration: none; }.writing-list h3 a:hover { color: var(--ciliegio); }.writing-list p { max-width: 43ch; font-family: var(--serif); font-size: 1rem; margin: 0 0 1.3rem; line-height: 1.7; }.read-entry { font: .65rem var(--mono); }
-  .shop-pieces { border-top: 1px solid var(--linea); padding-block: 2rem 3rem; }.no-posts { color: var(--tenue); font-size: .9rem; }
-  @media(max-width: 45rem) { .opening-meta { font-size: .58rem; }.workshop-opening h1 { font-size: clamp(2.6rem, 9.5vw, 3.6rem); }.notebook-layout { padding-block: 2rem 2.5rem; }.writing-list h3 { font-size: 2rem; } }
+  .features {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    padding-block: clamp(3rem, 4.5vw, 5rem) 4.5rem;
+  }
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.6rem;
+  }
+  h2 { margin: 0; font-size: clamp(2rem, 3vw, 2.9rem); }
+  .feature { display: block; color: inherit; text-decoration: none; }
+  .cover { height: clamp(14rem, 21vw, 20rem); overflow: hidden; border-radius: 3px; }
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 90% 50%;
+    transition: transform .6s;
+  }
+  .feature:hover img { transform: scale(1.035); }
+  .feature:hover h3 { color: var(--ciliegio); }
+  .eyebrow { margin: 1.6rem 0 .75rem; }
+  h3 { margin: 0 0 .65rem; font-size: clamp(1.6rem, 2vw, 2.1rem); }
+  p:last-child { color: var(--tenue); margin: 0; max-width: 52ch; }
+  .pieces { padding-block: 3rem; border-top: 1px solid var(--linea); }
+  @media(max-width: 54rem) {
+    .features { grid-template-columns: 1fr; gap: 3.25rem; padding-block: 2.5rem 3rem; }
+    .section-title { margin-bottom: 1.25rem; }
+    .cover { height: clamp(12rem, 54vw, 20rem); }
+    .eyebrow { margin-top: 1.25rem; font-size: .68rem; }
+    .text-link { gap: .45rem; font-size: .875rem; }
+  }
+  @media(max-width: 23rem) {
+    h2 { font-size: 1.7rem; }
+  }
 </style>
