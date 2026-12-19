@@ -114,6 +114,8 @@ Il pannello copre articoli, filosofia, prodotti, foto e pagamenti. Per il layout
 | ------------------------------ | ------------------------------ |
 | Homepage e presentazione       | `src/pages/index.astro`        |
 | Menu e footer                  | `src/layouts/Base.astro`       |
+| Menu Orbit e destinazioni      | `src/components/Orbit.astro`   |
+| Stile del menu Orbit           | `src/styles/orbit.css`         |
 | Colori e stile generale        | `src/styles/global.css`        |
 | Nome del sito e profilo GitHub | `src/site.config.ts`           |
 | Pagina spedizioni e condizioni | `src/pages/buying-guide.astro` |

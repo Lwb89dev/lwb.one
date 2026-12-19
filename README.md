@@ -14,6 +14,10 @@ npm run build    # Astro/TypeScript checks and production files in dist/
 npm run preview  # preview the production build
 ```
 
+## Orbit navigation
+
+On wide screens, Orbit is a contextual right panel with notebook topics, recent entries, and store information. On smaller windows, the Orbit button opens a complete navigation sheet with all six destinations. It supports Escape, backdrop dismissal, keyboard focus, and resizing between modes. Search runs locally over the published content; the only stored preference is whether the desktop panel is open or closed.
+
 ## Local content dashboard
 
 Run `npm run manage` and open **http://127.0.0.1:4323**. The Italian-language local dashboard edits posts, the philosophy, products and photos, and public BTCPay settings. It also provides separate, explicit steps for checks, a local commit, and a push using your configured Git identity. It binds only to loopback and is excluded from the public build.

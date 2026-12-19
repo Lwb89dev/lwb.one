@@ -270,7 +270,7 @@ main {
   }
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 1199px) {
   body {
     display: flex;
     flex-direction: column;
