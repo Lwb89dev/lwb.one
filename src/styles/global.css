@@ -1,18 +1,18 @@
 :root {
   color-scheme: light;
-  --carta: #f0efe9;
-  --carta-2: #e7e6dd;
-  --inchiostro: #24251f;
-  --tenue: #62645b;
-  --linea: #bcbdb2;
-  --ciliegio: #243edb;
-  --lampo: #e4f43c;
-  --legno: #c6ab83;
-  --venatura: #695238;
+  --carta: #f5eee1;
+  --carta-2: #e9deca;
+  --inchiostro: #362d24;
+  --tenue: #746653;
+  --linea: #ccbea6;
+  --ciliegio: #8b482e;
+  --lampo: #e4b780;
+  --legno: #c8a373;
+  --venatura: #7a5735;
   --sans: Arial, Helvetica, sans-serif;
   --serif: Georgia, "Times New Roman", serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
-  --largo: 76rem;
+  --largo: 68rem;
   --stretto: 44rem;
 }
 *,
@@ -27,9 +27,10 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: var(--carta);
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  background: linear-gradient(90deg, #29392f 14rem, var(--carta) 14rem);
   color: var(--inchiostro);
   font-family: var(--sans);
   font-size: 1rem;
@@ -43,24 +44,24 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--sans);
-  font-weight: 700;
-  line-height: 1.02;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.12;
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(3.3rem, 8vw, 7rem);
-  letter-spacing: -0.075em;
+  font-size: clamp(2.8rem, 5.5vw, 4.7rem);
+  letter-spacing: -0.035em;
   margin: 0 0 0.4em;
 }
 h2 {
-  font-size: clamp(2rem, 3.5vw, 3.2rem);
-  letter-spacing: -0.06em;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  letter-spacing: -0.025em;
   margin: 1.5em 0 0.7em;
 }
 h3 {
   font-size: 1.7rem;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
 }
 a {
   color: var(--ciliegio);
@@ -128,8 +129,9 @@ blockquote {
   z-index: 20;
 }
 main {
-  flex: 1;
-  padding-block: 3.5rem 5rem;
+  grid-column: 2;
+  min-width: 0;
+  padding-block: 3rem 4rem;
 }
 .mono,
 .eyebrow {
@@ -230,7 +232,7 @@ main {
   margin-bottom: 0.6rem;
 }
 .article-body h1 {
-  font-size: clamp(2.7rem, 6vw, 5rem);
+  font-size: clamp(2.5rem, 5vw, 4rem);
 }
 .empty-state {
   padding: 2rem 0;
@@ -265,5 +267,16 @@ main {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@media (max-width: 60rem) {
+  body {
+    display: flex;
+    flex-direction: column;
+    background: var(--carta);
+  }
+  main {
+    flex: 1;
   }
 }

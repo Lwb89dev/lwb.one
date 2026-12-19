@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HandPlane from '../components/HandPlane.astro';
 import GitHub from '../components/GitHub.astro';
 import ElencoPezzi from '../components/ElencoPezzi.astro';
 import { getPost, getPezzi, formattaData } from '../lib/content';
@@ -8,47 +9,37 @@ const post = (await getPost()).slice(0, 3);
 const pezzi = (await getPezzi()).slice(0, 3);
 ---
 <Base>
-  <section class="cover" aria-labelledby="site-name">
-    <div class="cover-meta"><span>PERSONAL WEBSITE</span><span>WOODWORKING / LINUX / OPEN SOURCE</span></div>
-    <h1 id="site-name">lwb<span>.</span>one</h1>
-    <div class="cover-bottom">
-      <p class="introduction">I write code and work with wood.<br />This is where I keep both.</p>
-      <div class="site-index"><span class="index-label">Have a look around</span><a href="/blog/">Blog <span>Notes & articles</span></a><a href="/philosophy/">Philosophy <span>In my own words</span></a><a href="/store/">Store <span>Things made of wood</span></a></div>
-    </div>
+  <section class="workshop-opening" aria-labelledby="workshop-title">
+    <div class="opening-meta"><span>LWB / Woodworking & Linux</span><a href="/blog/">Open the notebook →</a></div>
+    <h1 id="workshop-title">The workbench.</h1>
+    <p>Woodworking projects, Linux notes, and the occasional detour.</p>
+    <HandPlane />
   </section>
 
-  <div class="reading-room">
+  <div class="notebook-layout">
     <section class="journal" aria-labelledby="writing-title">
-      <div class="section-label"><h2 id="writing-title">Recently written</h2><a href="/blog/">All articles →</a></div>
-      {post.length ? <ul class="writing-list">{post.map(({id,data}) => <li><div class="entry-meta"><time datetime={data.pubblicato.toISOString().slice(0,10)}>{formattaData(data.pubblicato)}</time><a href={`/topics/${data.categoria}/`}>{CATEGORIE[data.categoria]}</a>{data.bozza && <span class="draft">Draft</span>}</div><h3><a href={`/blog/${id}/`}>{data.titolo}<span aria-hidden="true">↗</span></a></h3><p>{data.descrizione}</p></li>)}</ul> : <p class="no-posts">No articles published yet.</p>}
+      <div class="section-label"><h2 id="writing-title">From the notebook</h2><a href="/blog/">All entries →</a></div>
+      {post.length ? <ul class="writing-list">{post.map(({id,data}) => <li><div class="entry-meta"><time datetime={data.pubblicato.toISOString().slice(0,10)}>{formattaData(data.pubblicato)}</time><a href={`/topics/${data.categoria}/`}>{CATEGORIE[data.categoria]}</a>{data.bozza && <span class="draft">Draft</span>}</div><h3><a href={`/blog/${id}/`}>{data.titolo}</a></h3><p>{data.descrizione}</p><a class="read-entry" href={`/blog/${id}/`}>Read entry →</a></li>)}</ul> : <p class="no-posts">No articles published yet.</p>}
     </section>
-    <aside class="margin-note" aria-labelledby="philosophy-title"><span class="note-heading">A separate page</span><h2 id="philosophy-title">What I<br />think.</h2><p>A place for my philosophy.<br />Written in my own words.</p><a href="/philosophy/">Philosophy →</a><span class="note-symbol" aria-hidden="true">*</span></aside>
+    <aside class="workshop-margin">
+      <section aria-labelledby="shop-title"><span class="margin-label">From the workshop</span><h2 id="shop-title">The shop</h2><p>Wooden pieces from my workshop, with materials, dimensions and care notes.</p><a href="/store/">Browse the store →</a><p class="payment-note">Bitcoin payments<br />Lightning & on-chain</p></section>
+      <section aria-labelledby="philosophy-title"><span class="margin-label">A personal page</span><h2 id="philosophy-title">Philosophy</h2><p>A place for my own words.</p><a href="/philosophy/">Read the page →</a></section>
+    </aside>
   </div>
 
+  {pezzi.length > 0 && <section class="shop-pieces" aria-labelledby="pieces-title"><div class="section-label"><h2 id="pieces-title">In the shop</h2><a href="/store/">All pieces →</a></div><ElencoPezzi pezzi={pezzi} /></section>}
   <GitHub />
-
-  <section class="store-section" aria-labelledby="objects-title">
-    <div class="store-heading"><h2 id="objects-title">Objects.</h2><div><p>Wooden things from my workshop.</p><a href="/store/">Visit the store →</a></div><p class="payment-note">BITCOIN<br /><span>Lightning + on-chain</span></p></div>
-    {pezzi.length > 0 ? <ElencoPezzi pezzi={pezzi} /> : <p class="store-empty"><span class="stock-marker" aria-hidden="true"></span>Nothing for sale at the moment. New pieces will be listed here.</p>}
-  </section>
 </Base>
 <style>
-  .cover { border-bottom: 3px solid var(--inchiostro); padding-bottom: 2.8rem; }
-  .cover-meta { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--mono); font-size: .64rem; }
-  .cover h1 { margin: 1.6rem 0 2.6rem -.065em; font-size: clamp(5rem, 21vw, 19.8rem); line-height: .8; font-weight: 900; letter-spacing: -.105em; text-wrap: nowrap; }
-  .cover h1 span { color: var(--ciliegio); }
-  .cover-bottom { display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; gap: 3rem; }
-  .introduction { margin: 0; font-size: clamp(1.25rem, 2.2vw, 1.9rem); line-height: 1.35; letter-spacing: -.035em; }
-  .site-index { display: grid; grid-template-columns: 1fr; gap: .2rem; padding-left: 1.8rem; border-left: 1px solid var(--linea); }
-  .index-label { font-family: var(--mono); font-size: .65rem; color: var(--tenue); margin-bottom: .5rem; }
-  .site-index a { display: flex; justify-content: space-between; gap: 1rem; font-size: .85rem; color: var(--inchiostro); text-decoration: none; }.site-index a:hover { color: var(--ciliegio); text-decoration: underline; }.site-index a span { font-size: .72rem; color: var(--tenue); }
-  .reading-room { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 4.5rem; padding-block: 3rem 4rem; align-items: start; }
-  .section-label { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--inchiostro); padding-bottom: .8rem; }.section-label h2 { font-family: var(--mono); font-size: .7rem; letter-spacing: 0; font-weight: 400; margin: 0; }.section-label a { color: var(--inchiostro); font-family: var(--mono); font-size: .67rem; text-decoration: none; }
-  .writing-list { list-style: none; margin: 0; padding: 0; }.writing-list li { padding: 1.4rem 0; border-bottom: 1px solid var(--linea); }.entry-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; font: .64rem var(--mono); color: var(--tenue); }.entry-meta a { color: var(--tenue); }.draft { background: var(--lampo); padding: .15rem .4rem; color: var(--inchiostro); }
-  .writing-list h3 { font-size: clamp(1.9rem, 3.2vw, 3rem); margin: .8rem 0 .8rem; line-height: 1.05; max-width: 19ch; }.writing-list h3 a { color: var(--inchiostro); text-decoration: none; }.writing-list h3 a:hover { color: var(--ciliegio); }.writing-list h3 span { display: inline-block; font-size: .55em; margin-left: .6em; vertical-align: middle; }.writing-list p { max-width: 44ch; font-family: var(--serif); font-size: 1.05rem; margin: 0; line-height: 1.5; }
-  .margin-note { position: relative; background: var(--lampo); padding: 1.4rem 1.6rem 1.8rem; min-height: 310px; }.note-heading { font-family: var(--mono); font-size: .65rem; }.margin-note h2 { margin: 2rem 0 1.1rem; font-size: 3rem; letter-spacing: -.075em; }.margin-note p { font-size: .85rem; line-height: 1.5; }.margin-note a { color: var(--inchiostro); font-family: var(--mono); font-size: .72rem; }.note-symbol { position: absolute; right: 1.2rem; bottom: -.25rem; font-size: 7rem; line-height: 1; font-weight: 700; }
-  .store-section { border-top: 3px solid var(--inchiostro); padding-top: 2.2rem; margin-top: 3.5rem; }.store-heading { display: grid; grid-template-columns: 1fr 1.25fr auto; align-items: end; gap: 2rem; margin-bottom: 2.5rem; }.store-heading h2 { margin: 0; font-size: clamp(3rem, 5.5vw, 5rem); letter-spacing: -.075em; }.store-heading p { margin: 0 0 .5rem; font-size: .9rem; }.store-heading a { color: var(--inchiostro); font: .7rem var(--mono); }.store-heading .payment-note { font: .64rem/1.8 var(--mono); margin-bottom: 0; }.payment-note span { color: var(--tenue); }.store-empty { display: flex; align-items: baseline; gap: .8rem; padding: 1rem 0; border-top: 1px solid var(--linea); font-size: .85rem; }.stock-marker { display: inline-block; width: 8px; height: 8px; background: var(--inchiostro); flex-shrink: 0; }
-  .no-posts { color: var(--tenue); font-size: .9rem; }
-  @media(max-width: 60rem) { .reading-room { grid-template-columns: minmax(0, 1fr) 16rem; gap: 2rem; }.margin-note h2 { font-size: 2.6rem; }.margin-note { padding-inline: 1.3rem; }.store-heading { grid-template-columns: 1fr 1fr; }.payment-note { grid-column: 2; } }
-  @media(max-width: 45rem) { .cover { padding-bottom: 2rem; }.cover-meta { font-size: .5rem; }.cover-meta span:last-child { max-width: 12rem; text-align: right; }.cover h1 { font-size: 21vw; margin-block: 2rem; }.cover-bottom { grid-template-columns: 1fr; gap: 1.8rem; }.introduction { font-size: 1.45rem; }.site-index { padding-left: 0; border-left: 0; padding-top: 1rem; border-top: 1px solid var(--linea); }.site-index a { font-size: .9rem; padding-block: .2rem; }.reading-room { grid-template-columns: 1fr; padding-block: 2rem 3rem; gap: 2rem; }.margin-note { min-height: 0; padding: 1.3rem 1.5rem 1.6rem; }.margin-note h2 { margin-block: 1.2rem; font-size: 2.7rem; }.margin-note h2 br { display: none; }.margin-note p { max-width: 24ch; }.note-symbol { font-size: 6rem; }.store-heading { grid-template-columns: 1fr; gap: 1rem; }.store-heading .payment-note { grid-column: auto; }.store-section { margin-top: 2.5rem; }.store-heading h2 { font-size: 3.5rem; } }
+  .opening-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .7rem; font: .65rem var(--mono); color: var(--tenue); padding-bottom: 1.6rem; }.opening-meta a { color: var(--tenue); }
+  .workshop-opening h1 { margin-bottom: .3em; }.workshop-opening > p { font-family: var(--serif); font-size: 1.1rem; color: var(--tenue); margin: 0; }
+  .notebook-layout { display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; gap: 3rem; padding-block: 3rem 3.5rem; }
+  .section-label { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem; border-bottom: 1px solid var(--linea); padding-bottom: .9rem; }.section-label h2 { font-size: 1.5rem; margin: 0; }.section-label a { font: .65rem var(--mono); color: var(--ciliegio); }
+  .writing-list { list-style: none; margin: 0; padding: 0; }.writing-list li { padding: 1.5rem 0; border-bottom: 1px solid var(--linea); }.entry-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; font: .61rem var(--mono); color: var(--tenue); }.entry-meta a { color: var(--tenue); }.draft { background: var(--carta-2); padding: .15rem .4rem; }
+  .writing-list h3 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.15; font-weight: 400; letter-spacing: -.025em; margin: .9rem 0 .7rem; }.writing-list h3 a { color: var(--inchiostro); text-decoration: none; }.writing-list h3 a:hover { color: var(--ciliegio); }.writing-list p { max-width: 43ch; font-family: var(--serif); font-size: 1rem; margin: 0 0 1.3rem; line-height: 1.7; }.read-entry { font: .65rem var(--mono); }
+  .workshop-margin { border-left: 1px solid var(--linea); padding-left: 1.7rem; }.workshop-margin section + section { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid var(--linea); }.margin-label { font: .6rem var(--mono); color: var(--tenue); }.workshop-margin h2 { font-size: 1.7rem; margin: .6rem 0 .8rem; }.workshop-margin p { font-size: .83rem; color: var(--tenue); line-height: 1.7; }.workshop-margin a { font: .64rem var(--mono); }.workshop-margin .payment-note { font: .58rem/1.8 var(--mono); margin-top: 1.5rem; padding-top: 1rem; border-top: 1px dashed var(--linea); }
+  .shop-pieces { border-top: 1px solid var(--linea); padding-block: 2rem 3rem; }.no-posts { color: var(--tenue); font-size: .9rem; }
+  @media(max-width: 70rem) and (min-width: 60.01rem) { .notebook-layout { grid-template-columns: minmax(0, 1fr) 11rem; gap: 2rem; }.workshop-margin { padding-left: 1.2rem; } }
+  @media(max-width: 45rem) { .opening-meta { font-size: .58rem; }.workshop-opening h1 { font-size: clamp(2.6rem, 9.5vw, 3.6rem); }.notebook-layout { grid-template-columns: 1fr; gap: 2rem; padding-block: 2rem 2.5rem; }.workshop-margin { border-left: 0; padding-left: 0; border-top: 1px solid var(--linea); padding-top: 1.8rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }.workshop-margin section + section { margin: 0; padding: 0; border: 0; }.workshop-margin h2 { font-size: 1.45rem; }.workshop-margin .payment-note { font-size: .53rem; }.writing-list h3 { font-size: 2rem; } }
+  @media(max-width: 23rem) { .workshop-margin { grid-template-columns: 1fr; }.workshop-margin section + section { border-top: 1px solid var(--linea); padding-top: 1.5rem; } }
 </style>
