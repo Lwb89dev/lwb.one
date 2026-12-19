@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Workbench from '../components/Workbench.astro';
+import GitHub from '../components/GitHub.astro';
+import ElencoPost from '../components/ElencoPost.astro';
+import ElencoPezzi from '../components/ElencoPezzi.astro';
+import { getPost, getPezzi } from '../lib/content';
+import { GITHUB } from '../site.config';
+const post = (await getPost()).slice(0, 3);
+const pezzi = (await getPezzi()).slice(0, 3);
+const sections = [
+  { number: '01', label: 'The blog', title: 'Notes from the workbench.', description: 'Woodworking, Linux, and the interesting things in between. A place to think out loud.', href: '/blog/', cta: 'Read the journal', icon: 'journal' },
+  { number: '02', label: 'The philosophy', title: 'A little more intentional.', description: 'The ideas behind the work. A space for the principles, questions, and choices that shape it.', href: '/philosophy/', cta: 'Explore the philosophy', icon: 'compass' },
+  { number: '03', label: 'The store', title: 'From my hands to yours.', description: 'Small batches. Natural materials. Wooden objects made slowly, to be used every day.', href: '/store/', cta: 'Visit the store', icon: 'wood' },
+];
+---
+<Base>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>Independent by design</p>
+      <h1 id="hero-title">A little sawdust.<br />A little <em>source code.</em></h1>
+      <p class="hero-description">Hey, I’m {GITHUB.label}. I make things with wood, build things with code, and write about what I learn along the way.</p>
+      <div class="hero-actions"><a class="button" href="/blog/">Explore the blog <span aria-hidden="true">↗</span></a><a class="quiet-link" href="/philosophy/">A bit about how I think <span aria-hidden="true">→</span></a></div>
+      <div class="hero-footnote"><span>Woodworker.</span><span>Linux enthusiast.</span><span>Curious by nature.</span></div>
+    </div>
+    <Workbench />
+  </section>
+
+  <div class="divider"><span>A PERSONAL SPACE FOR MAKING & THINKING</span><span aria-hidden="true">↓</span></div>
+
+  <section class="worlds" aria-labelledby="worlds-title">
+    <div class="worlds-heading"><p class="eyebrow">A few different worlds</p><h2 id="worlds-title">Connected by <em>curiosity.</em></h2></div>
+    <div class="section-grid">
+      {sections.map((section) => <a class="section-link" href={section.href}>
+        <div class="section-top"><span class="mono">{section.number} / {section.label}</span><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          {section.icon === 'journal' ? <><path d="M7 5h18v23H7zM11 5v23M15 11h6m-6 5h6m-6 5h4"/><path d="M5 10h4M5 16h4M5 22h4"/></> : section.icon === 'compass' ? <><circle cx="16" cy="16" r="11"/><path d="m21 10-3 9-7 3 3-9 7-3ZM16 2v3m0 22v3M2 16h3m22 0h3"/></> : <><path d="m4 10 12-6 12 6v14l-12 5-12-5V10Zm0 0 12 6 12-6M16 16v13M10 7l12 6"/></>}
+        </svg></div>
+        <h3>{section.title}</h3><p>{section.description}</p><span class="section-cta">{section.cta}<span aria-hidden="true">↗</span></span>
+      </a>)}
+    </div>
+  </section>
+
+  <section class="journal" aria-labelledby="journal-title">
+    <div class="journal-heading"><p class="eyebrow">Fresh off the workbench</p><div class="testa-sezione"><h2 id="journal-title">The latest <em>notes.</em></h2><a href="/blog/">All entries <span aria-hidden="true">↗</span></a></div></div>
+    <ElencoPost post={post} />
+  </section>
+
+  <section class="store-preview" aria-labelledby="store-title">
+    <div class="testa-sezione"><div><p class="eyebrow">Made by hand</p><h2 id="store-title">A slower kind of <em>store.</em></h2></div><a href="/store/">Browse the store ↗</a></div>
+    {pezzi.length > 0 ? <ElencoPezzi pezzi={pezzi} /> : <div class="store-empty"><svg viewBox="0 0 80 80" width="64" height="64" fill="none" stroke="currentColor" aria-hidden="true"><path d="M15 24 40 12l25 12v32L40 68 15 56V24Zm0 0 25 12 25-12M40 36v32M28 18l25 12"/><path d="M29 47l9 4m-9 3 9 4"/></svg><div><h3>Good things take a little time.</h3><p>The workshop is getting ready. Handmade pieces will find their place here soon.</p></div><span class="etichetta">In the making</span></div>}
+  </section>
+  <GitHub />
+</Base>
+<style>
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; padding: 1.2rem 0 4.5rem; }
+  .hero-copy { padding-bottom: 1rem; }
+  .hero h1 { font-size: clamp(3rem, 5.3vw, 4.8rem); line-height: 1.1; letter-spacing: -.055em; margin-bottom: 1.5rem; }
+  em { font-weight: 350; color: var(--ciliegio); }
+  .hero-description { max-width: 27rem; font-size: .99rem; color: var(--tenue); line-height: 1.85; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.7rem; margin-top: 2rem; }
+  .quiet-link { font-size: .75rem; color: var(--inchiostro); text-decoration: none; }.quiet-link span { padding-left: .5rem; color: var(--ciliegio); }
+  .hero-footnote { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2.4rem; color: var(--tenue); font-family: var(--mono); font-size: .54rem; }
+  .hero-footnote span + span::before { content: '·'; margin-right: .7rem; color: var(--ciliegio); }
+  .divider { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); color: var(--tenue); font: .53rem var(--mono); letter-spacing: .14em; }.divider > span:last-child { color: var(--ciliegio); font-size: 1rem; }
+  .worlds { padding-block: 3.6rem 3.5rem; }.worlds-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 2.3rem; }.worlds-heading .eyebrow { margin-bottom: 0; }.worlds-heading h2 { margin: 0; font-size: 1.8rem; }
+  .section-grid { display: grid; grid-template-columns: repeat(3, 1fr); }.section-link { display: flex; flex-direction: column; padding: 0 2rem; border-left: 1px solid var(--linea); text-decoration: none; color: var(--inchiostro); }.section-link:first-child { padding-left: 0; border-left: 0; }.section-link:last-child { padding-right: 0; }
+  .section-top { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }.section-top .mono { font-size: .59rem; }.section-top svg { color: var(--ciliegio); transition: transform .2s; }.section-link:hover svg { transform: translateY(-3px); }
+  .section-link h3 { font-size: 1.55rem; margin: 1.3rem 0 .7rem; }.section-link > p { font-size: .82rem; color: var(--tenue); margin: 0 0 1.4rem; max-width: 20rem; }.section-cta { margin-top: auto; display: flex; justify-content: space-between; font: .63rem var(--mono); color: var(--ciliegio); }
+  .journal { padding-block: 2.7rem 3rem; border-top: 1px solid var(--linea); }.journal .eyebrow { margin-bottom: .8rem; }.journal .testa-sezione { margin-bottom: 0; }
+  .store-preview { padding-block: 2.5rem 4rem; border-top: 1px solid var(--linea); }.store-preview .eyebrow { margin-bottom: .8rem; }
+  .store-empty { display: flex; align-items: center; gap: 1.8rem; border: 1px solid var(--linea); padding: 1.8rem 2rem; background: #1a241d; }.store-empty > svg { flex: 0 0 64px; color: var(--ciliegio); }.store-empty h3 { margin: 0 0 .5rem; font-size: 1.45rem; }.store-empty p { font-size: .82rem; color: var(--tenue); margin: 0; }.store-empty .etichetta { margin-left: auto; white-space: nowrap; }
+  @media(min-width: 80rem) { .hero { min-height: 510px; } }
+  @media(max-width: 60rem) { .hero { gap: 1.5rem; }.hero h1 { font-size: 3.3rem; }.hero-actions { gap: 1rem; }.section-link { padding-inline: 1.3rem; }.section-link h3 { font-size: 1.35rem; } }
+  @media(max-width: 45rem) { .hero { grid-template-columns: 1fr; padding: 0 0 2.5rem; gap: 3rem; }.hero h1 { font-size: clamp(2.8rem, 9.5vw, 4rem); }.hero-description { max-width: 31rem; }.hero-footnote { margin-top: 1.5rem; }.worlds-heading { display: block; }.worlds-heading .eyebrow { margin-bottom: .9rem; }.section-grid { grid-template-columns: 1fr; gap: 2rem; }.section-link { border-left: none; border-top: 1px solid var(--linea); padding: 1.7rem 0 0; }.section-link:first-child { border-top: 0; padding-top: 0; }.section-link h3 { font-size: 1.65rem; margin-top: .8rem; }.section-link > p { max-width: 100%; }.store-empty { flex-wrap: wrap; padding: 1.4rem; gap: 1rem; }.store-empty > div { flex: 1 1 180px; }.store-empty .etichetta { margin-left: 0; }.divider { font-size: .45rem; }.journal { padding-top: 2rem; } }
+</style>

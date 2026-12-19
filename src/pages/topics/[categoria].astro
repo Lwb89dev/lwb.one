@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import ElencoPost from '../../components/ElencoPost.astro';
+import { CATEGORIE, type Categoria } from '../../site.config';
+import { getPost } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const tutti = await getPost();
+  return (Object.keys(CATEGORIE) as Categoria[]).map((categoria) => ({
+    params: { categoria },
+    props: {
+      nome: CATEGORIE[categoria],
+      post: tutti.filter((p) => p.data.categoria === categoria),
+    },
+  }));
+}
+
+const { nome, post } = Astro.props;
+---
+
+<Base title={nome} description={`Notes on ${nome.toLowerCase()} from the lwb.one workbench.`}>
+  <p class="mono"><a href="/blog/">← All notes</a></p>
+  <div class="page-intro"><p class="eyebrow">From the journal / Topic</p><h1>{nome}</h1></div>
+  <ElencoPost post={post} />
+</Base>

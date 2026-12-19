@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LWB · Gestione locale</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/ui.css" />
+    <script src="/ui.js" type="module"></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a href="/" class="brand"
+        >lwb<span>.one</span><small>IL TUO BANCO DI LAVORO</small></a
+      ><span class="local-badge"><i></i> Solo sul tuo computer</span>
+      <nav aria-label="Gestione">
+        <button data-view="blog" class="active">01 <span>Blog</span></button
+        ><button data-view="pages">02 <span>Filosofia</span></button
+        ><button data-view="store">03 <span>Store</span></button
+        ><button data-view="settings">₿ <span>Pagamenti Bitcoin</span></button
+        ><button data-view="publish">
+          ↗ <span>Salva e invia a GitHub</span></button
+        ><button data-view="help">? <span>Come funziona</span></button>
+      </nav>
+      <div class="sidebar-note">
+        Scrivi qui.<br />Controlla in anteprima.<br />Pubblica quando sei
+        pronto.
+      </div>
+      <a
+        class="preview-link"
+        href="http://127.0.0.1:4321/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Apri anteprima ↗</a
+      >
+    </aside>
+    <main>
+      <header class="topbar">
+        <span>PANNELLO LOCALE / LWB</span
+        ><span class="topbar-note">Il sito pubblico rimane in inglese.</span>
+      </header>
+      <div id="notice" role="status" aria-live="polite" hidden></div>
+      <div id="workspace" aria-busy="true"><p>Caricamento…</p></div>
+    </main>
+    <dialog id="confirmation">
+      <form method="dialog">
+        <h2 id="confirm-title">Conferma</h2>
+        <p id="confirm-text"></p>
+        <div class="actions">
+          <button value="cancel" class="secondary">Annulla</button
+          ><button value="confirm" id="confirm-action">Continua</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

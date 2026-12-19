@@ -1,0 +1,60 @@
+---
+const rings = Array.from({ length: 28 }, (_, i) => {
+  const radius = 8 + i * 5.2;
+  return Array.from({ length: 120 }, (_, point) => {
+    const angle = point / 120 * Math.PI * 2;
+    const r = radius * (1 + .035 * Math.sin(angle * 5 + i * .12) + .022 * Math.cos(angle * 8 + .6));
+    return `${point === 0 ? 'M' : 'L'}${(250 + Math.cos(angle) * r).toFixed(2)},${(200 + Math.sin(angle) * r * 1.03).toFixed(2)}`;
+  }).join(' ') + 'Z';
+});
+---
+<div class="workbench" aria-label="Illustration of wood grain and a Linux terminal" role="img">
+  <div class="drawing">
+    <span class="drawing-label">FIG. 001 — A WORK IN PROGRESS</span>
+    <svg viewBox="0 0 500 390" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="wood-surface" cx=".35" cy=".3"><stop stop-color="#d5b08a"/><stop offset=".8" stop-color="#b88e66"/><stop offset="1" stop-color="#9c7654"/></radialGradient>
+        <pattern id="drawing-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="#a8b7a3" stroke-opacity=".08"/></pattern>
+      </defs>
+      <path fill="url(#drawing-grid)" d="M0 0H500V390H0z"/>
+      <path d="M35 200H465M250 25V375" stroke="#9aa994" stroke-opacity=".28" stroke-dasharray="3 6"/>
+      <circle cx="250" cy="200" r="169" stroke="#778b74" stroke-opacity=".35"/>
+      <circle cx="250" cy="200" r="158" stroke="#778b74" stroke-opacity=".2" stroke-dasharray="2 5"/>
+      <path d={rings[27]} fill="url(#wood-surface)" stroke="#e3bd98" stroke-opacity=".5"/>
+      {rings.slice(0, 27).map((d, i) => <path d={d} stroke={i % 3 === 0 ? '#60452f' : '#745034'} stroke-width={i % 4 === 0 ? 1.6 : .8} opacity={i % 3 === 0 ? .8 : .5} />)}
+      <path d="M253 198l39 10 5 10 37 10 12 16 31 12M245 208l-21 35-2 23-19 31" stroke="#62452f" stroke-width="1.7"/>
+      <circle cx="250" cy="200" r="3" fill="#67482d"/>
+      <path d="M360 90L407 53H465M111 267L63 294H27" stroke="#a9b49e" stroke-opacity=".5" stroke-width=".7"/>
+      <circle cx="360" cy="90" r="2" fill="#caa17b"/>
+      <path d="M31 33h12m-6-6v12M457 349h12m-6-6v12" stroke="#acb29f" stroke-opacity=".6"/>
+      <text x="412" y="46" fill="#a7afa5" font-size="8" font-family="monospace">GROW SLOWLY.</text>
+      <text x="28" y="309" fill="#a7afa5" font-size="8" font-family="monospace">MAKE IT LAST.</text>
+    </svg>
+    <span class="drawing-note">NATURAL MATERIALS. OPEN POSSIBILITIES.</span>
+  </div>
+  <div class="terminal" aria-hidden="true">
+    <div class="terminal-header"><span class="lights"><i></i><i></i><i></i></span><span>lwb@workbench: ~</span><span>⌘</span></div>
+    <div class="terminal-body"><p><span class="prompt">❯</span> whoami</p><p class="response">A maker. A tinkerer. Always learning.</p><p><span class="prompt">❯</span> cat interests.txt</p><p class="response">woodworking · linux · open source</p><p><span class="prompt">❯</span> <span class="cursor"></span></p></div>
+  </div>
+  <span class="corner-note">EST. 2026 <span>↙</span> BUILT, NOT BOUGHT.</span>
+</div>
+<style>
+  .workbench { position: relative; min-width: 0; padding: 0 0 3rem 1rem; }
+  .drawing { position: relative; border: 1px solid var(--linea); background: #1a241d; border-radius: 3px; margin: 0 0 3rem 2rem; transform: rotate(3deg); }
+  .drawing svg { width: 100%; display: block; }
+  .drawing-label, .drawing-note { position: absolute; font: .49rem var(--mono); letter-spacing: .1em; color: var(--tenue); left: 1.4rem; }
+  .drawing-label { top: 1.15rem; }
+  .drawing-note { bottom: 1.1rem; font-size: .43rem; }
+  .terminal { position: absolute; bottom: 2rem; left: 0; width: 80%; max-width: 365px; background: #111a16f5; border: 1px solid #475347; border-radius: 6px; box-shadow: 0 20px 50px #0004; transform: rotate(-3deg); }
+  .terminal-header { display: flex; justify-content: space-between; align-items: center; padding: .65rem .9rem; border-bottom: 1px solid var(--linea); font: .52rem var(--mono); color: var(--tenue); }
+  .lights { display: flex; gap: 5px; }
+  .lights i { width: 6px; height: 6px; border-radius: 50%; background: #bc7c68; }
+  .lights i:nth-child(2) { background: #bda56f; }.lights i:nth-child(3) { background: #8eaa7a; }
+  .terminal-body { padding: .8rem 1rem; font: .61rem/1.85 var(--mono); }
+  .terminal-body p { margin: 0; }.terminal-body p:nth-child(3) { margin-top: .55rem; }
+  .prompt { color: #a6be91; margin-right: .4rem; }.response { color: #a9b2a5; }
+  .cursor { display: inline-block; height: .75rem; width: 5px; background: var(--ciliegio); vertical-align: middle; animation: blink 1.4s step-end infinite; }
+  .corner-note { position: absolute; bottom: 0; right: 0; font: .43rem var(--mono); letter-spacing: .09em; color: var(--tenue); }.corner-note span { margin: 0 .4rem; color: var(--ciliegio); }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media(max-width: 45rem) { .workbench { max-width: 490px; width: 100%; margin-inline: auto; }.terminal-body { font-size: .55rem; }.drawing-label { font-size: .4rem; } }
+</style>

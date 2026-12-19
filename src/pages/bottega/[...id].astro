@@ -1,0 +1,7 @@
+---
+import { getPezzi } from '../../lib/content';
+export async function getStaticPaths() {
+  return (await getPezzi()).map((piece) => ({ params: { id: piece.id } }));
+}
+return Astro.redirect(`/store/${Astro.params.id}/`, 301);
+---

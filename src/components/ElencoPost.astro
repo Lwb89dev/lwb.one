@@ -1,0 +1,93 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORIE } from '../site.config';
+import { formattaData } from '../lib/content';
+
+interface Props {
+  post: CollectionEntry<'blog'>[];
+}
+
+const { post } = Astro.props;
+---
+
+{
+  post.length === 0 ? (
+    <div class="empty-state"><h3>A fresh page.</h3><p>No notes here yet. The next one is taking shape at the workbench.</p></div>
+  ) : (
+    <ul>
+      {post.map(({ id, data }) => (
+        <li>
+          <div class="mono">
+            <time datetime={data.pubblicato.toISOString().slice(0, 10)}>
+              {formattaData(data.pubblicato)}
+            </time>
+            <a class="etichetta" href={`/topics/${data.categoria}/`}>
+              {CATEGORIE[data.categoria]}
+            </a>
+            {data.bozza && <span class="etichetta">Draft</span>}
+          </div>
+          <div>
+            <h3>
+              <a href={`/blog/${id}/`}>{data.titolo}</a>
+            </h3>
+            <p>{data.descrizione}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.8rem;
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .mono {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.6rem;
+  }
+
+  h3 a {
+    color: var(--inchiostro);
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    color: var(--ciliegio);
+  }
+
+  p {
+    margin: 0;
+    font-size: .88rem;
+    color: var(--tenue);
+  }
+
+  @media (max-width: 40rem) {
+    li {
+      grid-template-columns: 1fr;
+    }
+
+    .mono {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+  }
+</style>

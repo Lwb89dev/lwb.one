@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { SHOP } from '../site.config';
+import { checkoutAction } from '../lib/shop';
+const checkoutEnabled = Boolean(checkoutAction(SHOP));
+---
+<Base title="Buying & shipping" description="Buy handmade pieces with Bitcoin, using Lightning or an on-chain transaction.">
+  <article class="colonna article-body"><p class="eyebrow">From the workshop to your door</p><h1>Buying & shipping.</h1>
+    {!checkoutEnabled && <p class="avviso">The store is being prepared. Online checkout is not yet available.</p>}
+    <h2>How checkout works</h2>
+    <ol><li>Choose an available piece from the <a href="/store/">store</a>.</li><li>When checkout is available, select <strong>Pay with Bitcoin</strong> to open BTCPay Server and enter your shipping details.</li><li>Choose <strong>Lightning</strong> for an invoice payable with a Lightning wallet, or <strong>Bitcoin on-chain</strong> to pay from a regular Bitcoin wallet. Use the QR code or payment details provided by the checkout.</li><li>Wait until BTCPay marks the invoice as settled. The piece can then be prepared for shipping.</li></ol>
+    <h2>One currency. Two ways to pay.</h2>
+    <p><strong>Lightning:</strong> pay the Lightning invoice shown at checkout. Confirmation is typically fast when payment succeeds.</p>
+    <p><strong>On-chain:</strong> send the exact amount to the address shown on your invoice. Your wallet may charge a mining fee. Settlement requires the number of blockchain confirmations configured by the store; a broadcast transaction alone does not confirm an order.</p>
+    <p>Prices are listed in euros. The Bitcoin amount and any checkout charges are shown by BTCPay and are valid for the invoice’s payment window. If an unpaid invoice expires, open a new checkout. If you have already sent a payment and the invoice shows expired, partial, or invalid, contact the store before paying again. The price shown by BTCPay is the final payment amount.</p>
+    <h2>Shipping, returns & terms</h2><p class="avviso">Shipping destinations, costs, delivery estimates, returns, and terms of sale will be published here before the store opens.</p>
+  </article>
+</Base>

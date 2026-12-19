@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Testa from '../../components/Testa.astro';
+import CompraBitcoin from '../../components/CompraBitcoin.astro';
+import { getPezzi, formattaEuro, NOME_STATO } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getPezzi()).map((pezzo) => ({ params: { id: pezzo.id }, props: { pezzo } }));
+}
+
+const { pezzo } = Astro.props;
+const { Content } = await render(pezzo);
+const { data } = pezzo;
+const scheda = [
+  ['Wood', data.essenza],
+  ['Dimensions', data.misure],
+  ['Finish', data.finitura],
+  ['Availability', NOME_STATO[data.stato]],
+].filter(([, valore]) => valore);
+---
+
+<Base title={data.titolo} description={data.descrizione}>
+  <p class="mono"><a href="/store/">← Back to the store</a></p>
+  <article>
+    <figure>
+      {
+        data.foto ? (
+          <Image src={data.foto} alt={data.fotoAlt ?? data.titolo} width={960} />
+        ) : (
+          <Testa seme={pezzo.id} etichetta={`Wood grain illustration for ${data.titolo}. Product photograph coming soon.`} />
+        )
+      }
+    </figure>
+    <div>
+      <h1>{data.titolo}</h1>
+      <p class="prezzo">{formattaEuro(data.prezzoEur)}</p>
+      <dl>
+        {
+          scheda.map(([chiave, valore]) => (
+            <>
+              <dt>{chiave}</dt>
+              <dd>{valore}</dd>
+            </>
+          ))
+        }
+      </dl>
+      <CompraBitcoin pezzo={data} />
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  article {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figure :global(img),
+  figure :global(svg) {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: 0.3em;
+  }
+
+  .prezzo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.3rem 1.25rem;
+    margin: 0 0 1.75rem;
+  }
+
+  dt {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--tenue);
+    align-self: center;
+  }
+
+  dd {
+    margin: 0;
+  }
+</style>

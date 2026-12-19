@@ -1,0 +1,10 @@
+---
+export function getStaticPaths() {
+  return [
+    { params: { categoria: 'falegnameria' }, props: { topic: 'woodworking' } },
+    { params: { categoria: 'linux' }, props: { topic: 'linux' } },
+    { params: { categoria: 'varie' }, props: { topic: 'field-notes' } },
+  ];
+}
+return Astro.redirect(`/topics/${Astro.props.topic}/`, 301);
+---

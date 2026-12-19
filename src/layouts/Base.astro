@@ -1,0 +1,89 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '../styles/global.css';
+import { SITE } from '../site.config';
+
+interface Props { title?: string; description?: string; }
+const { title, description = SITE.description } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.name}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const menu = [
+  { href: '/', label: 'Home' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/philosophy/', label: 'Philosophy' },
+  { href: '/store/', label: 'Store' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151d19" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <a class="salta" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="contenitore header-row">
+        <a class="brand" href="/" aria-label="lwb.one home"><img src="/favicon.svg" alt="" width="31" height="31" /><span>lwb<span class="brand-suffix">.one</span></span></a>
+        <nav aria-label="Main navigation">
+          {menu.map(({ href, label }) => <a href={href} aria-current={(href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined}>{label}</a>)}
+        </nav>
+        <a class="github-nav" href="/#github">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <main id="content" class="contenitore"><slot /></main>
+    <footer class="site-footer">
+      <div class="contenitore footer-top">
+        <a class="brand" href="/"><span>lwb<span class="brand-suffix">.one</span></span></a>
+        <p>A small corner of the internet. Made with intention.</p>
+        <a href="/rss.xml" class="rss">Follow via RSS <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="contenitore footer-bottom"><span>© {new Date().getFullYear()} lwb.one</span><span>No ads. No tracking. Just the good stuff.</span><a href="/buying-guide/">Buying & shipping</a></div>
+    </footer>
+  </body>
+</html>
+<style>
+  .site-header { border-bottom: 1px solid var(--linea); }
+  .header-row { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 96px; }
+  .brand { display: inline-flex; gap: .7rem; align-items: center; color: var(--inchiostro); text-decoration: none; font-family: var(--mono); font-size: 1.2rem; letter-spacing: -.08em; }
+  .brand-suffix { color: var(--ciliegio); }
+  nav { display: flex; align-items: center; gap: 2.1rem; }
+  nav a { position: relative; font-size: .79rem; text-decoration: none; color: var(--tenue); padding-block: 1rem; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--inchiostro); }
+  nav a[aria-current='page']::after { content: ''; position: absolute; height: 3px; width: 3px; border-radius: 50%; background: var(--ciliegio); left: calc(50% - 1.5px); bottom: .45rem; }
+  .github-nav { text-decoration: none; font-family: var(--mono); font-size: .71rem; border-left: 1px solid var(--linea); padding-left: 2rem; color: var(--inchiostro); }
+  .github-nav span { margin-left: .6rem; color: var(--ciliegio); }
+  .site-footer { border-top: 1px solid var(--linea); }
+  .footer-top { padding-block: 2.3rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .footer-top p { color: var(--tenue); font-size: .78rem; }
+  .rss { font-family: var(--mono); font-size: .67rem; text-decoration: none; }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--linea); padding-block: 1.3rem; color: var(--tenue); font-family: var(--mono); font-size: .59rem; }
+  .footer-bottom a { color: var(--tenue); text-decoration: none; }
+  @media(max-width: 45rem) {
+    .header-row { min-height: 112px; flex-wrap: wrap; gap: 0; padding-block: 1.1rem .5rem; }
+    .brand { font-size: 1.05rem; }
+    nav { order: 3; width: 100%; justify-content: space-between; gap: 1rem; }
+    nav a { padding-block: .6rem; font-size: .76rem; }
+    nav a[aria-current='page']::after { bottom: .15rem; }
+    .github-nav { padding-left: 1rem; }
+    .footer-top, .footer-bottom { flex-wrap: wrap; }
+    .footer-top p { order: 3; width: 100%; margin: 0; }
+    .footer-bottom { font-size: .57rem; }
+    .footer-bottom span:nth-child(2) { order: 3; width: 100%; }
+  }
+</style>

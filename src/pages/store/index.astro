@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import ElencoPezzi from '../../components/ElencoPezzi.astro';
+import { getPezzi } from '../../lib/content';
+const pezzi = await getPezzi();
+---
+<Base title="Store" description="Small-batch wooden objects, made by hand. A slower kind of store.">
+  <div class="page-intro"><p class="eyebrow">03 / The store</p><h1>Made slowly.<br /><em>Made to stay.</em></h1><p>Wooden objects made by hand, one at a time. Natural materials, considered details, and a place in everyday life.</p></div>
+  <div class="store-details"><span>Bitcoin · Lightning & on-chain</span><a href="/buying-guide/">Payments & shipping ↗</a></div>
+  <ElencoPezzi pezzi={pezzi} />
+  <aside class="store-note"><span aria-hidden="true">↳</span><p>Each piece has its own grain, its own details, its own story. Product photographs, dimensions, and availability will be listed with every piece.</p></aside>
+</Base>
+<style>
+  h1 em { color: var(--ciliegio); font-weight: 350; }.store-details { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-bottom: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--linea); font: .65rem var(--mono); color: var(--tenue); }.store-details a { text-decoration: none; }.store-note { display: flex; gap: 1.5rem; padding-top: 2rem; margin-top: 3rem; border-top: 1px solid var(--linea); color: var(--ciliegio); }.store-note p { color: var(--tenue); font-size: .85rem; max-width: 38rem; margin: 0; }
+</style>

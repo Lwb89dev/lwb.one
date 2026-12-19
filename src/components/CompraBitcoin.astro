@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { SHOP } from '../site.config';
+import { checkoutAction } from '../lib/shop';
+
+interface Props {
+  pezzo: CollectionEntry<'bottega'>['data'];
+}
+
+const { pezzo } = Astro.props;
+const action = checkoutAction(SHOP);
+---
+
+{
+  pezzo.stato === 'venduto' ? (
+    <p class="avviso">This piece has found a home. Keep an eye on the store for new work.</p>
+  ) : pezzo.stato === 'in-lavorazione' ? (
+    <p class="avviso">Still at the workbench. This piece is not for sale yet.</p>
+  ) : action && pezzo.btcpayId ? (
+    <form method="post" action={action}>
+      <input type="hidden" name="choiceKey" value={pezzo.btcpayId} />
+      <button type="submit">
+        <span aria-hidden="true">₿</span>
+        Pay with Bitcoin
+      </button>
+      <p class="mono">
+        Choose Lightning or on-chain in the secure BTCPay checkout. The Bitcoin amount is calculated there.{' '}
+        <a href="/buying-guide/">How it works</a>
+      </p>
+    </form>
+  ) : (
+    <p class="avviso">Online checkout is not yet available.</p>
+  )
+}
+
+<style>
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font: 700 0.95rem var(--mono);
+    color: #241a05;
+    background: var(--lampo);
+    border: 0;
+    border-bottom: 3px solid #a87400;
+    border-radius: 6px;
+    padding: 0.85rem 1.4rem;
+    cursor: pointer;
+  }
+
+  button:active {
+    border-bottom-width: 1px;
+    translate: 0 2px;
+  }
+</style>

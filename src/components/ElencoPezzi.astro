@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Testa from './Testa.astro';
+import { formattaEuro, NOME_STATO } from '../lib/content';
+
+interface Props {
+  pezzi: CollectionEntry<'bottega'>[];
+}
+
+const { pezzi } = Astro.props;
+---
+
+{
+  pezzi.length === 0 ? (
+    <div class="empty-state"><p class="eyebrow">Still at the workbench</p><h3>Good things take a little time.</h3><p>The workshop is getting ready. Handmade pieces will appear here with their own stories, photographs, and details.</p></div>
+  ) : (
+    <ul class="griglia">
+      {pezzi.map(({ id, data }) => (
+        <li>
+          <a href={`/store/${id}/`}>
+            {data.foto ? (
+              <Image
+                src={data.foto}
+                alt={data.fotoAlt ?? data.titolo}
+                width={640}
+                height={480}
+                fit="cover"
+              />
+            ) : (
+              <Testa seme={id} etichetta={`Wood grain illustration for ${data.titolo}. Product photograph coming soon.`} />
+            )}
+            <h3>{data.titolo}</h3>
+          </a>
+          <p class="mono">{data.essenza}</p>
+          <p class="riga">
+            <strong>{formattaEuro(data.prezzoEur)}</strong>
+            <span class="etichetta">{NOME_STATO[data.stato]}</span>
+            {data.bozza && <span class="etichetta">Draft</span>}
+          </p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  li > a {
+    display: block;
+    color: var(--inchiostro);
+    text-decoration: none;
+  }
+
+  li :global(img),
+  li :global(svg) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  h3 {
+    margin: 0.8rem 0 0;
+    font-size: 1.25rem;
+  }
+
+  a:hover h3 {
+    color: var(--ciliegio);
+  }
+
+  p {
+    margin: 0.15rem 0;
+  }
+
+  .riga {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+</style>
