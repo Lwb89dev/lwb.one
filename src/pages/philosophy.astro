@@ -1,16 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import { render } from 'astro:content';
-import { getEntry } from 'astro:content';
+import { render, getEntry } from 'astro:content';
 const philosophy = await getEntry('pages', 'philosophy');
 if (!philosophy) throw new Error('The philosophy content file is missing.');
 const { Content } = await render(philosophy);
 ---
-<Base title="Philosophy" description="The ideas, principles, and questions behind the work.">
-  <div class="page-intro"><p class="eyebrow">02 / The philosophy</p><h1>A little more<br /><em>intentional.</em></h1><p>The thinking behind the making.</p></div>
-  <article class="philosophy-content colonna"><Content /></article>
-  <div class="philosophy-footnote"><span class="mono">A living page. Room to grow.</span><a href="/blog/">Back to the journal ↗</a></div>
+<Base title="Philosophy" description="My philosophy, in my own words.">
+  <div class="page-intro"><p class="eyebrow">Personal / A page of my own</p><h1>Philosophy.</h1></div>
+  <article class="philosophy-content colonna article-body"><Content /></article>
+  <div class="philosophy-footnote"><a href="/blog/">Back to the blog →</a></div>
 </Base>
 <style>
-  h1 em { color: var(--ciliegio); font-weight: 350; }.philosophy-content { min-height: 14rem; padding: 2rem 0 3rem; border-top: 1px solid var(--linea); }.philosophy-content :global(p) { color: var(--tenue); }.philosophy-content :global(h2:first-child) { margin-top: 0; }.philosophy-footnote { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--linea); padding-top: 1.5rem; }.philosophy-footnote a { font: .7rem var(--mono); text-decoration: none; }
+  .philosophy-content { min-height: 14rem; padding: 2rem 0 3rem; margin-inline: 0; border-top: 2px solid var(--inchiostro); }.philosophy-content :global(h2:first-child) { margin-top: 0; }.philosophy-footnote { border-top: 1px solid var(--linea); padding-top: 1.5rem; }.philosophy-footnote a { color: var(--inchiostro); font: .7rem var(--mono); }
 </style>

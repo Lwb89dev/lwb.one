@@ -12,7 +12,7 @@ const { post } = Astro.props;
 
 {
   post.length === 0 ? (
-    <div class="empty-state"><h3>A fresh page.</h3><p>No notes here yet. The next one is taking shape at the workbench.</p></div>
+    <div class="empty-state"><h3>No articles yet.</h3><p>New entries will appear here.</p></div>
   ) : (
     <ul>
       {post.map(({ id, data }) => (

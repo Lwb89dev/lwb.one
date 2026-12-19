@@ -1,19 +1,21 @@
 // Public repository metadata verified on 2026-12-19.
-// Rendered without JavaScript; the GitHub component refreshes this list when visible.
+// This list remains available without JavaScript or a connection to GitHub.
 export const featuredRepositories = [
   {
-    name: 'kratos',
-    description: 'A de-Googled, open-source fitness tracker with Nostr and SpellboundOS watch integration.',
-    language: 'TypeScript',
+    name: "kratos",
+    description:
+      "A Nostr fitness tracker for Android, with SpellboundOS watch integration.",
+    language: "TypeScript",
   },
   {
-    name: 'outkast-web',
-    description: 'An open-source work in progress.',
-    language: 'JavaScript',
+    name: "mialuna",
+    description: "An open-source photo and video social network on Nostr.",
+    language: "Dart",
   },
   {
-    name: 'mialuna',
-    description: 'Your moments, under the same moon. An open-source visual social network on Nostr.',
-    language: 'Dart',
+    name: "SpellboundOS",
+    description:
+      "Linux for the Google Pixel Watch 3, with an Android companion app.",
+    language: "Python",
   },
 ];

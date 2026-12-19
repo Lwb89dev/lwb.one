@@ -5,17 +5,17 @@ const profile = `https://github.com/${encodeURIComponent(GITHUB.username)}`;
 ---
 <section class="github-section" id="github" aria-labelledby="github-title" data-github-user={GITHUB.username}>
   <div class="github-intro">
-    <p class="eyebrow">04 / Out in the open</p>
-    <h2 id="github-title">The other<br />kind of <em>building.</em></h2>
-    <p>Experiments, small tools, and things figured out along the way. A window into my open-source work.</p>
-    <a class="button outline" href={profile} target="_blank" rel="noopener noreferrer">Find {GITHUB.label} on GitHub <span aria-hidden="true">↗</span></a>
+    <span class="section-caption">Software / public repositories</span>
+    <h2 id="github-title">Code.</h2>
+    <p>What I’m working on.<br />The source is on GitHub.</p>
+    <a href={profile} target="_blank" rel="noopener noreferrer">@{GITHUB.username} ↗</a>
   </div>
   <div class="github-window">
-    <div class="window-header"><span class="window-title"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.11.67-3.77-1.32-3.77-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.1-1.24-5.1-5.54 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.31-2.62 5.25-5.11 5.53.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg><a href={profile} target="_blank" rel="noopener noreferrer">{GITHUB.username}</a><span class="etichetta">Public</span></span><span aria-hidden="true">↗</span></div>
+    <div class="window-header"><span>Repository</span><span>Language</span></div>
     <div class="repo-list" data-repos aria-live="polite" aria-busy="false">
       {featuredRepositories.map((repo) => <article class="repo"><a href={`${profile}/${repo.name}`} target="_blank" rel="noopener noreferrer">{repo.name} ↗</a><p>{repo.description}</p><span class="repo-meta">{repo.language}</span></article>)}
     </div>
-    <div class="window-footer"><span data-github-status><i></i> Selected public projects.</span><a href={`${profile}?tab=repositories`} target="_blank" rel="noopener noreferrer">All repositories ↗</a></div>
+    <div class="window-footer"><span data-github-status>Selected public repositories.</span><a href={`${profile}?tab=repositories`} target="_blank" rel="noopener noreferrer">All repositories ↗</a></div>
   </div>
 </section>
 <script>
@@ -37,17 +37,17 @@ const profile = `https://github.com/${encodeURIComponent(GITHUB.username)}`;
         const data: unknown = await response.json();
         if (!Array.isArray(data)) throw new Error('Unexpected response');
         const repositories = data.filter((repo): repo is Repository => repo && typeof repo.name === 'string' && !repo.fork && !repo.archived).slice(0, 3);
-        if (!repositories.length) { showMessage('New projects will appear here. In the meantime, take a look around my GitHub.'); return; }
+        if (!repositories.length) { showMessage('No public repositories to show. The profile link is still available.'); return; }
         const items = repositories.map((repo) => {
           const article = document.createElement('article'); article.className = 'repo';
           const title = document.createElement('a'); title.href = `https://github.com/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}`; title.target = '_blank'; title.rel = 'noopener noreferrer'; title.textContent = `${repo.name} ↗`;
-          const description = document.createElement('p'); description.textContent = typeof repo.description === 'string' ? repo.description : 'An open-source work in progress.';
+          const description = document.createElement('p'); description.textContent = typeof repo.description === 'string' ? repo.description : 'No description provided.';
           const meta = document.createElement('span'); meta.className = 'repo-meta'; meta.textContent = `${typeof repo.language === 'string' ? repo.language : 'Open source'}${typeof repo.stargazers_count === 'number' && repo.stargazers_count > 0 ? ` · ☆ ${repo.stargazers_count}` : ''}`;
           article.append(title, description, meta); return article;
         });
         list.replaceChildren(...items);
-        if (status) status.textContent = 'Latest public projects. Fresh from GitHub.';
-      } catch { if (status) status.textContent = 'Selected projects · Live updates unavailable.'; }
+        if (status) status.textContent = 'Latest public repositories.';
+      } catch { if (status) status.textContent = 'Selected repositories. Live updates unavailable.'; }
       finally { list.setAttribute('aria-busy', 'false'); }
     };
     if ('IntersectionObserver' in window) {
@@ -57,22 +57,21 @@ const profile = `https://github.com/${encodeURIComponent(GITHUB.username)}`;
   }
 </script>
 <style>
-  .github-section { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; padding-top: 5rem; border-top: 1px solid var(--linea); }
-  h2 { margin: 0 0 1.25rem; font-size: clamp(2.5rem, 4vw, 3.6rem); } h2 em { color: var(--ciliegio); font-weight: 350; }
-  .github-intro > p:not(.eyebrow) { color: var(--tenue); max-width: 22rem; font-size: .9rem; margin-bottom: 1.8rem; }
-  .github-window { align-self: start; border: 1px solid var(--linea); border-radius: 5px; background: #19231d; overflow: hidden; }
-  .window-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--linea); color: var(--tenue); }
-  .window-title { display: flex; align-items: center; gap: .7rem; font-family: var(--mono); font-size: .7rem; }.window-title a { color: var(--inchiostro); text-decoration: none; }
-  .repo-list { min-height: 235px; }
-  .repo-list :global(.repo) { padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--linea); }
-  .repo-list :global(.repo:last-child) { border-bottom: none; }
-  .repo-list :global(.repo > a) { font: .76rem var(--mono); color: var(--inchiostro); text-decoration: none; overflow-wrap: anywhere; }
+  .github-section { display: grid; grid-template-columns: 1fr 2.2fr; gap: 4.5rem; border-top: 3px solid var(--inchiostro); padding-top: 2rem; }
+  .section-caption { font: .64rem var(--mono); color: var(--tenue); }
+  h2 { margin: 1.4rem 0 1rem; font-size: clamp(3.5rem, 6vw, 5.5rem); letter-spacing: -.08em; }
+  .github-intro p { font-size: .9rem; line-height: 1.6; margin-bottom: 1.5rem; }
+  .github-intro > a { font: .7rem var(--mono); overflow-wrap: anywhere; }
+  .github-window { min-width: 0; }
+  .window-header { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--inchiostro); padding-block: .2rem .8rem; font: .64rem var(--mono); }
+  .repo-list :global(.repo) { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem; gap: .6rem 1.5rem; border-bottom: 1px solid var(--linea); padding-block: 1.35rem; }
+  .repo-list :global(.repo > a) { grid-column: 1; color: var(--inchiostro); text-decoration: none; font-size: clamp(1.45rem, 2.8vw, 2.3rem); font-weight: 700; line-height: 1.1; letter-spacing: -.055em; overflow-wrap: anywhere; }
   .repo-list :global(.repo > a:hover) { color: var(--ciliegio); }
-  .repo-list :global(.repo p) { font-size: .77rem; color: var(--tenue); margin: .45rem 0; }
-  .repo-list :global(.repo-meta) { font: .6rem var(--mono); color: var(--ciliegio); }
-  :global(.repo-message) { color: var(--tenue); font-size: .85rem; padding: 1rem 1.4rem; }
-  .window-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem; padding: .9rem 1.4rem; border-top: 1px solid var(--linea); font: .55rem var(--mono); color: var(--tenue); }
-  .window-footer a { text-decoration: none; }.window-footer i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #a4ba91; margin-right: .35rem; }
-  @media(max-width: 55rem) { .github-section { gap: 2.5rem; } }
-  @media(max-width: 40rem) { .github-section { grid-template-columns: 1fr; gap: 2rem; padding-top: 3rem; } }
+  .repo-list :global(.repo > p) { grid-column: 1; font-family: var(--serif); font-size: .95rem; line-height: 1.5; margin: 0; max-width: 48ch; }
+  .repo-list :global(.repo-meta) { grid-column: 2; grid-row: 1 / 3; text-align: right; font: .62rem var(--mono); color: var(--tenue); padding-top: .3rem; }
+  :global(.repo-message) { color: var(--tenue); font-size: .85rem; padding-block: 1.5rem; }
+  .window-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem; padding-top: 1rem; font: .6rem/1.5 var(--mono); color: var(--tenue); }
+  .window-footer a { color: var(--inchiostro); }
+  @media(max-width: 60rem) { .github-section { gap: 2rem; grid-template-columns: 1fr 2fr; } }
+  @media(max-width: 45rem) { .github-section { grid-template-columns: 1fr; gap: 2rem; }.github-intro h2 { margin-top: 1rem; }.github-intro p { margin-bottom: .8rem; }.repo-list :global(.repo) { grid-template-columns: minmax(0, 1fr) 4.8rem; gap: .5rem 1rem; }.repo-list :global(.repo > a) { font-size: 1.75rem; }.repo-list :global(.repo-meta) { font-size: .55rem; } }
 </style>

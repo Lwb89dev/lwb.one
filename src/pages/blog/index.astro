@@ -5,11 +5,11 @@ import { CATEGORIE } from '../../site.config';
 import { getPost } from '../../lib/content';
 const post = await getPost();
 ---
-<Base title="Blog" description="Notes on woodworking, Linux, open source, and learning by making.">
-  <div class="page-intro"><p class="eyebrow">01 / The blog</p><h1>Notes from<br />the <em>workbench.</em></h1><p>Things made, problems untangled, and lessons worth keeping. A journal of the work and everything around it.</p></div>
-  <nav class="topic-nav" aria-label="Filter by topic"><a class="etichetta active" href="/blog/" aria-current="page">All notes</a>{Object.entries(CATEGORIE).map(([slug, name]) => <a class="etichetta" href={`/topics/${slug}/`}>{name}</a>)}<a class="rss" href="/rss.xml">Subscribe via RSS ↗</a></nav>
+<Base title="Blog" description="Articles on woodworking, Linux and open-source projects.">
+  <div class="page-intro"><p class="eyebrow">Writing / All entries</p><h1>Blog.</h1><p>Woodworking, Linux, and things I want to write down.</p></div>
+  <nav class="topic-nav" aria-label="Filter by topic"><a class="etichetta active" href="/blog/" aria-current="page">All notes</a>{Object.entries(CATEGORIE).map(([slug, name]) => <a class="etichetta" href={`/topics/${slug}/`}>{name}</a>)}<a class="rss" href="/rss.xml">RSS feed ↗</a></nav>
   <ElencoPost post={post} />
 </Base>
 <style>
-  h1 em { color: var(--ciliegio); font-weight: 350; }.topic-nav { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; padding-bottom: 1.7rem; border-bottom: 1px solid var(--linea); }.topic-nav .etichetta { padding: .4rem .8rem; }.active { background: var(--ciliegio); border-color: var(--ciliegio); color: var(--carta); }.rss { font: .6rem var(--mono); text-decoration: none; margin-left: auto; }@media(max-width: 40rem) { .rss { width: 100%; margin-top: .7rem; } }
+  .topic-nav { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; padding-bottom: 1.5rem; border-bottom: 2px solid var(--inchiostro); }.topic-nav .etichetta { padding: .4rem .8rem; }.active { background: var(--inchiostro); border-color: var(--inchiostro); color: var(--carta); }.rss { font: .7rem var(--mono); margin-left: auto; }@media(max-width: 40rem) { .rss { width: 100%; margin-top: .7rem; } }
 </style>

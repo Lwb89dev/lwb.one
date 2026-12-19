@@ -13,7 +13,7 @@ const { pezzi } = Astro.props;
 
 {
   pezzi.length === 0 ? (
-    <div class="empty-state"><p class="eyebrow">Still at the workbench</p><h3>Good things take a little time.</h3><p>The workshop is getting ready. Handmade pieces will appear here with their own stories, photographs, and details.</p></div>
+    <div class="empty-state"><h3>Nothing for sale right now.</h3><p>New pieces will be listed here when they are available.</p></div>
   ) : (
     <ul class="griglia">
       {pezzi.map(({ id, data }) => (
@@ -57,7 +57,7 @@ const { pezzi } = Astro.props;
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 6px;
+    border: 1px solid var(--linea);
   }
 
   h3 {
