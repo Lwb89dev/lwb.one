@@ -16,7 +16,7 @@ npm run preview  # preview the production build
 
 ## Orbit navigation
 
-On wide screens, Orbit is a contextual right panel with notebook topics, recent entries, and store information. On smaller windows, the Orbit button opens a complete navigation sheet with all six destinations. It supports Escape, backdrop dismissal, keyboard focus, and resizing between modes. Search runs locally over the published content; the only stored preference is whether the desktop panel is open or closed.
+Orbit replaces the old sidebar with six permanent navigation tiles. It stays fixed on the left on desktop and becomes a fixed, compact navigation grid at the bottom on smaller screens. While the page scrolls, Orbit slides out of view and returns after 300 ms without scrolling. Keyboard focus and an active search keep it accessible. Search runs locally over the published content; no navigation preference is stored.
 
 ## Local content dashboard
 

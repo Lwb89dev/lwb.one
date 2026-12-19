@@ -4,20 +4,13 @@ import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
 import '../styles/orbit.css';
 import Orbit from '../components/Orbit.astro';
-import OrbitIcon from '../components/OrbitIcon.astro';
 import { SITE } from '../site.config';
 
 interface Props { title?: string; description?: string; }
 const { title, description = SITE.description } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const path = Astro.url.pathname;
-const menu = [
-  { href: '/', label: 'Home' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/philosophy/', label: 'Philosophy' },
-  { href: '/store/', label: 'Store' },
-];
+
 ---
 <!doctype html>
 <html lang="en">
@@ -38,15 +31,8 @@ const menu = [
   </head>
   <body>
     <a class="salta" href="#content">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="/" aria-label="lwb.one home"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M5 8h30v24H5z" fill="none" stroke="currentColor"/><path d="m5 17 7-3 3 12 10-12 3 12 7-3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>lwb.one</span></a><p class="rail-description">Woodworking,<br />Linux & other notes.</p>
-      <nav aria-label="Main navigation">
-        {menu.map(({ href, label }) => <a href={href} aria-current={(href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined}>{label}</a>)}
-      </nav>
-      <a class="github-nav" href="/#github">GitHub <span aria-hidden="true">↗</span></a><button type="button" class="orbit-trigger" data-orbit-open data-orbit-enhanced hidden aria-controls="orbit-dialog" aria-haspopup="dialog" aria-expanded="false"><span>Orbit</span><OrbitIcon name="orbit" /></button><div class="rail-bottom"><span>From the workshop</span><a href="/rss.xml">Follow the notebook / RSS</a></div>
-    </header>
-    <main id="content" class="contenitore"><slot /></main>
     <Orbit />
+    <main id="content" class="contenitore"><slot /></main>
     <footer class="site-footer contenitore">
       <div class="footer-top"><a class="footer-brand" href="/">lwb.one</a><p>Woodworking, Linux & notes by LWB.</p><a href="#content">Back to top ↑</a></div>
       <div class="footer-bottom"><span>© {new Date().getFullYear()} LWB</span><span>No ads or tracking.</span><a href="/buying-guide/">Payments & shipping</a><a href="/rss.xml">RSS feed</a></div>
@@ -54,20 +40,10 @@ const menu = [
   </body>
 </html>
 <style>
-  .site-header { grid-column: 1; grid-row: 1 / 3; position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; height: 100dvh; padding: 2.3rem 1.8rem; background: #29392f; color: #eee4d0; }
-  .brand { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; color: #eee4d0; font: 1.3rem var(--mono); letter-spacing: -.06em; text-decoration: none; }.brand svg { color: #d3ac7f; }
-  .rail-description { font-size: .75rem; line-height: 1.7; color: #c6bea9; margin: 1.4rem 0 3rem; }
-  nav { display: flex; flex-direction: column; gap: .2rem; width: 100%; }
-  nav a, .github-nav { font-family: var(--mono); font-size: .75rem; color: #eee4d0; text-decoration: none; padding: .65rem 0; }
-  nav a:hover, .github-nav:hover { color: #e4b780; text-decoration: underline; }
-  nav a[aria-current='page'] { color: #e4b780; }nav a[aria-current='page']::before { content: '— '; }
-  .github-nav { border-top: 1px solid #53604d; margin-top: 1.4rem; width: 100%; padding-top: 1.2rem; }.github-nav span { float: right; }
-  .rail-bottom { margin-top: auto; padding-top: 3rem; display: grid; gap: .8rem; color: #c6bea9; font: .58rem/1.6 var(--mono); }.rail-bottom a { color: #d3ac7f; }
   .site-footer { grid-column: 2; border-top: 1px solid var(--linea); }
   .footer-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 1.7rem; }
   .footer-brand { font-family: var(--mono); font-size: 1.3rem; letter-spacing: -.06em; color: var(--inchiostro); text-decoration: none; }
   .footer-top p { font-size: .73rem; color: var(--tenue); }.footer-top > a:last-child { color: var(--inchiostro); font-family: var(--mono); font-size: .65rem; }
   .footer-bottom { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--linea); color: var(--tenue); font-family: var(--mono); font-size: .6rem; }.footer-bottom a { color: var(--inchiostro); }.footer-bottom a:nth-last-child(2) { margin-left: auto; }
-  @media(max-width: 1199px) { .site-header { width: 100%; align-self: stretch; position: static; height: auto; padding: 1.4rem 2.5rem; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.3rem; }.brand { flex-direction: row; align-items: center; gap: .7rem; }.brand svg { width: 30px; }.rail-description, .rail-bottom { display: none; }nav { grid-column: 1 / 3; grid-row: 2; flex-direction: row; justify-content: space-between; gap: 1rem; }nav a { padding-block: .2rem; }nav a[aria-current='page']::before { content: ''; }.github-nav { grid-column: 2; grid-row: 1; border: 0; margin: 0; padding: 0; width: auto; }.github-nav span { margin-left: .6rem; } }
-  @media(max-width: 45rem) { .site-header { padding-inline: 1.25rem; }.footer-top { flex-wrap: wrap; }.footer-top p { order: 3; width: 100%; margin: 0; }.footer-bottom { font-size: .58rem; gap: .75rem 1rem; }.footer-bottom a:nth-last-child(2) { margin-left: 0; }.footer-bottom span:nth-child(2) { margin-left: auto; } }
+  @media(max-width: 45rem) { .footer-top { flex-wrap: wrap; }.footer-top p { order: 3; width: 100%; margin: 0; }.footer-bottom { font-size: .58rem; gap: .75rem 1rem; }.footer-bottom a:nth-last-child(2) { margin-left: 0; }.footer-bottom span:nth-child(2) { margin-left: auto; } }
 </style>

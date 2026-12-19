@@ -1,12 +1,10 @@
 ---
 import OrbitIcon from './OrbitIcon.astro';
-import { getPost, getPezzi, formattaData, formattaEuro, NOME_STATO } from '../lib/content';
+import { getPost, getPezzi } from '../lib/content';
 import { buildOrbit } from '../lib/orbit';
-import { CATEGORIE, SHOP } from '../site.config';
-import { checkoutAction } from '../lib/shop';
+import { CATEGORIE } from '../site.config';
 const [posts, pieces] = await Promise.all([getPost(), getPezzi()]);
 const orbit = buildOrbit({ pathname: Astro.url.pathname, posts, pieces, categories: CATEGORIE });
-const checkoutEnabled = Boolean(checkoutAction(SHOP));
 const destinations = [
   { href: '/', icon: 'home', title: 'Home', text: 'Back to the workbench' },
   { href: '/blog/', icon: 'blog', title: 'Blog', text: 'Notes and articles' },
@@ -15,29 +13,18 @@ const destinations = [
   { href: '/#github', icon: 'github', title: 'GitHub', text: 'Open-source projects' },
   { href: '/buying-guide/', icon: 'guide', title: 'Buying & shipping', text: 'Bitcoin and delivery' },
 ] as const;
+const current = (href: string) => href === '/' ? Astro.url.pathname === '/' : !href.includes('#') && Astro.url.pathname.startsWith(href);
 ---
-<aside class="site-orbit" id="site-orbit" aria-label="Workshop Orbit" data-orbit-records={JSON.stringify(orbit.entries)}>
+<aside class="site-orbit" id="site-orbit" aria-label="Orbit navigation" data-orbit-records={JSON.stringify(orbit.entries)}>
   <div class="orbit-panel" id="orbit-panel">
-    <header class="orbit-top"><div><p class="orbit-caption">Around the workshop</p><h2 id="orbit-title">Orbit</h2></div><button type="button" class="orbit-close" data-orbit-close data-orbit-enhanced hidden aria-label="Hide Orbit"><OrbitIcon name="close" /></button></header>
-    <nav class="orbit-destinations" aria-label="All destinations">
-      {destinations.map(({href, icon, title, text}) => <a class="orbit-destination" href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}><OrbitIcon name={icon} size={24} /><strong>{title}</strong><span>{text}</span></a>)}
+    <header class="orbit-top"><a class="orbit-brand" href="/" aria-label="lwb.one home"><img src="/favicon.svg" alt="" width="36" height="36" /><span>lwb.one</span></a><p class="orbit-caption">Woodworking / Linux</p><h2>Orbit</h2></header>
+    <nav class="orbit-destinations" aria-label="Main navigation">
+      {destinations.map(({href, icon, title, text}) => <a class="orbit-destination" href={href} aria-current={current(href) ? 'page' : undefined}><OrbitIcon name={icon} size={24} /><strong>{title}</strong><span>{text}</span></a>)}
     </nav>
     <div class="orbit-search-area" data-orbit-enhanced hidden><label class="orbit-search"><OrbitIcon name="search" size={18}/><span class="sr-only">Search the notebook and store</span><input id="orbit-search" type="search" placeholder="Find a note or a piece…" maxlength="100" autocomplete="off" /></label><div class="orbit-results" data-orbit-results hidden><p data-orbit-result-count role="status" aria-live="polite"></p><ul data-orbit-result-list></ul></div></div>
-    <div class="orbit-context">
-      {orbit.topics.length > 0 && <section class="orbit-card"><h3>In the notebook</h3><ul class="orbit-list">{orbit.topics.map(topic => <li><a href={`/topics/${topic.id}/`}><span>{topic.title}</span><small>{topic.count} {topic.count === 1 ? 'note' : 'notes'}</small></a></li>)}</ul></section>}
-      {orbit.recent.length > 0 && <section class="orbit-card"><h3>{orbit.currentPost ? 'More from the notebook' : 'Latest notes'}</h3><ul class="orbit-list orbit-notes">{orbit.recent.map(({id,data}) => <li><a href={`/blog/${id}/`}><span>{data.titolo}</span><small>{formattaData(data.pubblicato)}{data.bozza && ' · Draft'}</small></a></li>)}</ul></section>}
-      <section class="orbit-card"><h3>{orbit.currentPiece ? 'This piece' : 'From the workshop'}</h3>
-        {orbit.currentPiece ? <><p class="orbit-piece-title">{orbit.currentPiece.data.titolo}</p><dl class="orbit-details"><dt>Wood</dt><dd>{orbit.currentPiece.data.essenza}</dd><dt>Price</dt><dd>{formattaEuro(orbit.currentPiece.data.prezzoEur)}</dd><dt>Status</dt><dd>{NOME_STATO[orbit.currentPiece.data.stato]}</dd></dl></> : orbit.relatedPieces.length ? <ul class="orbit-list orbit-notes">{orbit.relatedPieces.map(({id,data}) => <li><a href={`/store/${id}/`}><span>{data.titolo}</span><small>{formattaEuro(data.prezzoEur)} · {NOME_STATO[data.stato]}{data.bozza && ' · Draft'}</small></a></li>)}</ul> : <p class="orbit-note">No pieces listed at the moment.</p>}
-        <a class="orbit-text-link" href="/store/">Browse the store →</a>
-        <p class="orbit-payment">Bitcoin · Lightning & on-chain<br />{checkoutEnabled ? 'Choose your method at checkout.' : 'Online checkout is not active yet.'}</p>
-      </section>
-    </div>
-    <footer class="orbit-foot"><a href="/philosophy/">My philosophy →</a><a href="/rss.xml">Follow the notebook / RSS</a><span>Woodworking, Linux & other notes.</span></footer>
+    <footer class="orbit-foot"><a href="/rss.xml">Follow the notebook / RSS</a><span>Woodworking, Linux & other notes.</span></footer>
   </div>
 </aside>
-<dialog class="orbit-dialog" id="orbit-dialog" aria-labelledby="orbit-title"></dialog>
-<button type="button" class="orbit-reopen" data-orbit-open data-orbit-enhanced hidden aria-label="Show Orbit" aria-controls="orbit-panel" aria-expanded="false"><OrbitIcon name="orbit" /></button>
-<nav class="orbit-dock" aria-label="Mobile navigation" data-orbit-enhanced hidden><a href="/"><OrbitIcon name="home"/><span>Home</span></a><a href="/blog/"><OrbitIcon name="blog"/><span>Blog</span></a><a href="/store/"><OrbitIcon name="store"/><span>Store</span></a><button type="button" data-orbit-open aria-label="Open Orbit menu" aria-controls="orbit-dialog" aria-haspopup="dialog" aria-expanded="false"><OrbitIcon name="orbit"/><span>Orbit</span></button></nav>
 <script>
   import { initOrbit } from '../scripts/orbit';
   initOrbit();

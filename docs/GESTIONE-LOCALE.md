@@ -113,7 +113,7 @@ Il pannello copre articoli, filosofia, prodotti, foto e pagamenti. Per il layout
 | Cosa vuoi cambiare             | File                           |
 | ------------------------------ | ------------------------------ |
 | Homepage e presentazione       | `src/pages/index.astro`        |
-| Menu e footer                  | `src/layouts/Base.astro`       |
+| Layout e footer                | `src/layouts/Base.astro`       |
 | Menu Orbit e destinazioni      | `src/components/Orbit.astro`   |
 | Stile del menu Orbit           | `src/styles/orbit.css`         |
 | Colori e stile generale        | `src/styles/global.css`        |

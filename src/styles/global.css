@@ -28,9 +28,9 @@ body {
   margin: 0;
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
+  grid-template-columns: 20rem minmax(0, 1fr);
   grid-template-rows: 1fr auto;
-  background: linear-gradient(90deg, #29392f 14rem, var(--carta) 14rem);
+  background: var(--carta);
   color: var(--inchiostro);
   font-family: var(--sans);
   font-size: 1rem;
@@ -270,7 +270,7 @@ main {
   }
 }
 
-@media (max-width: 1199px) {
+@media (max-width: 960px) {
   body {
     display: flex;
     flex-direction: column;
